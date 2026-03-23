@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manual da Marca • MaxProcess</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brandBlue: '#003066',
+              brandTeal: '#008886',
+            },
+            fontFamily: {
+              sans: ['Open Sans', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --brand-blue: #003066;
+        --brand-teal: #008886;
+        --bg: #f6f8fc;
+        --surface: #ffffff;
+        --surface-2: rgba(255, 255, 255, 0.72);
+        --fg: #0b1224;
+        --muted: rgba(11, 18, 36, 0.62);
+        --border: rgba(15, 23, 42, 0.12);
+        --shadow: 0 14px 34px rgba(2, 6, 23, 0.08);
+        --shadow-sm: 0 10px 24px rgba(2, 6, 23, 0.06);
+        --radius: 18px;
+        --toc-width: 300px;
+        --toc-width-collapsed: 56px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Open Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--fg);
+        background: radial-gradient(800px 420px at 50% 0%, rgba(0, 136, 134, 0.14) 0%, rgba(0, 48, 102, 0.08) 38%, rgba(246, 248, 252, 0) 70%), var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: none;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 3vw, 48px);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(246, 248, 252, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .brand img {
+        height: clamp(36px, 4.4vw, 48px);
+        width: auto;
+        max-width: 180px;
+        object-fit: contain;
+      }
+
+      .brand-title {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+      }
+
+      .brand-title strong {
+        color: var(--brand-blue);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-size: clamp(15px, 1.4vw, 18px);
+      }
+
+      .brand-title span {
+        color: var(--muted);
+        font-size: clamp(12px, 1.1vw, 13px);
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .pillbar {
+        display: none;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pill {
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        padding: 8px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+      }
+
+      .pill:hover {
+        transform: translateY(-1px);
+        background: var(--surface);
+        color: var(--fg);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 0 56px;
+      }
+
+      .content {
+        min-width: 0;
+      }
+
+      .toc {
+        display: none;
+        position: sticky;
+        top: 74px;
+        align-self: start;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(14px);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        padding: 12px;
+        transition: width 260ms ease, padding 260ms ease;
+      }
+
+      .toc-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 10px 10px;
+        cursor: pointer;
+        color: var(--fg);
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: -0.01em;
+        transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease, width 260ms ease,
+          height 260ms ease, padding 260ms ease, border-radius 260ms ease, margin 260ms ease, justify-content 260ms ease;
+      }
+
+      .toc-toggle:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px rgba(2, 6, 23, 0.08);
+        border-color: rgba(0, 48, 102, 0.25);
+      }
+
+      .toc-toggle svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+        color: var(--brand-blue);
+      }
+
+      .toc-toggle .icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .toc-toggle .icon--expand {
+        display: none;
+      }
+
+      .toc-collapsed-label {
+        display: none;
+        margin: 12px auto 2px;
+        color: var(--brand-blue);
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        opacity: 0.9;
+        user-select: none;
+      }
+
+      .toc-title {
+        margin: 6px 8px 10px;
+        color: var(--brand-blue);
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .toc a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 10px;
+        border-radius: 12px;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 13px;
+        transition: background 140ms ease, color 140ms ease;
+      }
+
+      .toc a:hover {
+        background: rgba(148, 163, 184, 0.12);
+        color: var(--fg);
+      }
+
+      .toc a[data-active="true"] {
+        background: rgba(0, 136, 134, 0.12);
+        color: var(--fg);
+        border: 1px solid rgba(0, 136, 134, 0.18);
+      }
+
+      .toc small {
+        color: rgba(11, 18, 36, 0.45);
+        font-weight: 800;
+        font-size: 11px;
+      }
+
+      .hero {
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.72) 100%);
+        border-radius: calc(var(--radius) + 4px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .hero-inner {
+        padding: 28px 22px 22px;
+        position: relative;
+      }
+
+      .hero-inner:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(500px 240px at 20% 0%, rgba(0, 136, 134, 0.22) 0%, rgba(0, 136, 134, 0) 70%),
+          radial-gradient(700px 300px at 85% 10%, rgba(0, 48, 102, 0.18) 0%, rgba(0, 48, 102, 0) 72%);
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .hero-kicker {
+        color: var(--brand-blue);
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 0;
+        color: var(--brand-blue);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        font-size: clamp(30px, 3.2vw, 52px);
+        max-width: 22ch;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-weight: 600;
+        line-height: 1.6;
+        font-size: 14px;
+        max-width: 58ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--fg);
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 13px;
+        cursor: pointer;
+        transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px rgba(2, 6, 23, 0.08);
+      }
+
+      .btn-primary {
+        border-color: rgba(0, 136, 134, 0.22);
+        background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-teal) 100%);
+        color: #ffffff;
+      }
+
+      .section {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.74);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+      }
+
+      .section-head {
+        padding: 18px 18px 14px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.72) 100%);
+      }
+
+      .section-head h2 {
+        margin: 0;
+        color: var(--brand-blue);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        font-size: 22px;
+      }
+
+      .section-head p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.55;
+        max-width: 70ch;
+      }
+
+      .section-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 48, 102, 0.18);
+        background: rgba(0, 48, 102, 0.06);
+        color: var(--brand-blue);
+        font-weight: 800;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .section-body {
+        padding: 18px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: 0 12px 26px rgba(2, 6, 23, 0.06);
+        padding: 16px;
+      }
+
+      .card h3 {
+        margin: 0;
+        color: var(--brand-blue);
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .card p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .logos {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .logo-tile {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .logo-preview {
+        aspect-ratio: 16 / 9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+
+      .logo-preview.dark {
+        background: #0b1224;
+      }
+
+      .logo-preview img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .logo-caption {
+        border-top: 1px solid var(--border);
+        padding: 10px 12px;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .swatch {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      .swatch-color {
+        height: 58px;
+      }
+
+      .swatch-meta {
+        padding: 10px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .swatch-meta strong {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--fg);
+        letter-spacing: -0.01em;
+      }
+
+      .swatch-meta span {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      .type-sample {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .type-line {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .type-line small {
+        display: block;
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .type-line strong {
+        display: block;
+        margin-top: 8px;
+        color: var(--brand-blue);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .footer {
+        padding: 18px;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      @media (min-width: 740px) {
+        .hero-content {
+          grid-template-columns: 1.15fr 0.85fr;
+        }
+
+        .logos {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .palette {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1000px) {
+        .pillbar {
+          display: flex;
+        }
+
+        .hero-content {
+          grid-template-columns: minmax(0, 760px) minmax(0, 420px);
+          justify-content: space-between;
+          align-items: start;
+        }
+
+        .layout {
+          grid-template-columns: minmax(0, 1fr) var(--toc-width);
+        }
+
+        .toc {
+          display: block;
+          width: var(--toc-width);
+        }
+
+        body.toc-collapsed .layout {
+          grid-template-columns: minmax(0, 1fr) var(--toc-width-collapsed);
+        }
+
+        body.toc-collapsed .toc {
+          width: var(--toc-width-collapsed);
+          padding: 10px 8px;
+        }
+
+        body.toc-collapsed .toc-toggle {
+          width: 40px;
+          height: 40px;
+          padding: 0;
+          border-radius: 999px;
+          margin: 2px auto 6px;
+          justify-content: center;
+          background: linear-gradient(180deg, rgba(0, 48, 102, 0.08) 0%, rgba(0, 136, 134, 0.06) 100%), var(--surface);
+        }
+
+        body.toc-collapsed .toc-toggle span {
+          display: none;
+        }
+
+        body.toc-collapsed .toc-toggle .icon--collapse {
+          display: none;
+        }
+
+        body.toc-collapsed .toc-toggle .icon--expand {
+          display: block;
+        }
+
+        body.toc-collapsed .toc-collapsed-label {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sans">
+    <header class="topbar">
+      <div class="container">
+        <div class="topbar-inner">
+          <div class="brand">
+            <img src="img/logo_2.png" alt="MaxProcess" />
+            <div class="brand-title">
+              <strong>Manual da Marca</strong>
+              <span>Brand • Uso • Logos • Cores • Tipografia</span>
+            </div>
+          </div>
+          <nav class="pillbar" aria-label="Atalhos">
+            <a class="pill" href="#brand">Brand</a>
+            <a class="pill" href="#brand-usage">BrandUsage</a>
+            <a class="pill" href="#brand-logos">BrandLogos</a>
+            <a class="pill" href="#colors">Colors</a>
+            <a class="pill" href="#brand-typography">BrandTypography</a>
+            <a class="pill" href="#typography">Typography</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="layout">
+        <div class="content space-y-6 sm:space-y-8">
+          <section class="hero transition-shadow duration-300 scroll-mt-24" id="brand" data-toc="01">
+            <div class="hero-inner">
+              <div class="hero-content">
+                <div>
+                  <div class="hero-kicker">MaxProcess</div>
+                  <h1>Guia de marca para manter consistência em todos os pontos de contato</h1>
+                  <p>
+                    Esta página organiza os principais elementos do manual: uso da marca, logos, cores e tipografia.
+                    
+                  </p>
+                  <div class="hero-actions">
+                    <a class="btn btn-primary" href="#brand-usage">Começar pelo uso</a>
+                    <a class="btn" href="#colors">Ver paleta</a>
+                  </div>
+                </div>
+                <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                  <h3>Como usar</h3>
+                  <p>Use o menu lateral (desktop) ou os atalhos no topo para navegar rapidamente pelas seções.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section transition-shadow duration-300 scroll-mt-24" id="brand-usage" data-toc="02">
+            <div class="section-head">
+              <div>
+                <h2>BrandUsage</h2>
+                <p>Orientações de aplicação e escrita para garantir integridade e consistência visual.</p>
+              </div>
+              <div class="section-badge">02 • Uso</div>
+            </div>
+            <div class="section-body">
+              <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                <h3>Sobre a Marca</h3>
+                <p>A marca é a identidade da empresa e possui grande valor. Com ela, fazemos um rápido reconhecimento da empresa/produto.</p>
+              </div>
+              <div class="grid-2">
+                <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                  <h3>Aplicação do logo</h3>
+                  <p>Utilize logo colorido em fundo claro e logo branco em fundo escuro. Nunca altere a imagem do logo.</p>
+                </div>
+                <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                  <h3>Arquivos e cores</h3>
+                  <p>Use preferencialmente as cores oficiais. O logo está em vetor e também em PNG (use sempre os arquivos da pasta img/).</p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                  <h3>Identidade escrita</h3>
+                  <p>Use sempre “MaxProcess”<!-- e “MaxLine” --> com caixa e espaçamento consistentes.</p>
+                </div>
+                <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                  <h3>O que evitar</h3>
+                  <p>Evite variações como “Max process”, “Max Process”, “Maxprocess”, “maxprocess”.<!-- e equivalentes para MaxLine. --></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section transition-shadow duration-300 scroll-mt-24" id="brand-logos" data-toc="03">
+            <div class="section-head">
+              <div>
+                <h2>BrandLogos</h2>
+                <p>Variações do logo para fundo claro/escuro e aplicações por produto.</p>
+              </div>
+              <div class="section-badge">03 • Logos</div>
+            </div>
+            <div class="section-body">
+              <div class="logos">
+                <div class="logo-tile">
+                  <div class="logo-preview">
+                    <img src="img/logomaxprocess_original_alt.png" alt="MaxProcess Original" />
+                  </div>
+                  <div class="logo-caption">Original</div>
+                  <div class="flex justify-center pb-3">
+                    <a class="btn btn-primary" download href="img/logomaxprocess_original_alt.png">Download</a>
+                  </div>
+                </div>
+                <div class="logo-tile">
+                  <div class="logo-preview dark">
+                    <img src="img/MaxProcessBranco.png" alt="MaxProcess Branco" />
+                  </div>
+                  <div class="logo-caption">Branco</div>
+                  <div class="flex justify-center pb-3">
+                    <a class="btn btn-primary" download href="img/MaxProcessBranco.png">Download</a>
+                  </div>
+                </div>
+                <div class="logo-tile">
+                  <div class="logo-preview dark">
+                    <img src="img/logomaxbranco_apenasicone.png" alt="MaxProcess Ícone" />
+                  </div>
+                  <div class="logo-caption">Apenas ícone</div>
+                  <div class="flex justify-center pb-3">
+                    <a class="btn btn-primary" download href="img/logomaxbranco_apenasicone.png">Download</a>
+                  </div>
+                </div>
+              </div>
+              
+              
+            </div>
+          </section>
+
+          <section class="section transition-shadow duration-300 scroll-mt-24" id="colors" data-toc="04">
+            <div class="section-head">
+              <div>
+                <h2>Colors</h2>
+                <p>Paleta principal (Blue/Teal) e cores do manual 2018. Use como referência para UI e comunicação.</p>
+              </div>
+              <div class="section-badge">04 • Cores</div>
+            </div>
+            <div class="section-body">
+              <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                <h3>MaxProcess Blue (Primária)</h3>
+                <p>Azul corporativo principal (#003066) e variações para escala.</p>
+                <div class="palette" style="margin-top: 12px">
+                  <div class="swatch"><div class="swatch-color" style="background:#e5f1ff"></div><div class="swatch-meta"><strong>50</strong><span>#e5f1ff</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#cce4fe"></div><div class="swatch-meta"><strong>100</strong><span>#cce4fe</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#99c9ff"></div><div class="swatch-meta"><strong>200</strong><span>#99c9ff</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#65afff"></div><div class="swatch-meta"><strong>300</strong><span>#65afff</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#3294ff"></div><div class="swatch-meta"><strong>400</strong><span>#3294ff</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#003066"></div><div class="swatch-meta"><strong>500</strong><span>#003066</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#002751"></div><div class="swatch-meta"><strong>600</strong><span>#002751</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#001d3d"></div><div class="swatch-meta"><strong>700</strong><span>#001d3d</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#001328"></div><div class="swatch-meta"><strong>800</strong><span>#001328</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#000914"></div><div class="swatch-meta"><strong>900</strong><span>#000914</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#00040a"></div><div class="swatch-meta"><strong>950</strong><span>#00040a</span></div></div>
+                </div>
+              </div>
+              <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                <h3>MaxProcess Teal (Secundária)</h3>
+                <p>Teal/ciano corporativo (#008886) e variações para destaques.</p>
+                <div class="palette" style="margin-top: 12px">
+                  <div class="swatch"><div class="swatch-color" style="background:#e5fefe"></div><div class="swatch-meta"><strong>50</strong><span>#e5fefe</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#ccfefd"></div><div class="swatch-meta"><strong>100</strong><span>#ccfefd</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#99fefc"></div><div class="swatch-meta"><strong>200</strong><span>#99fefc</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#67fdfb"></div><div class="swatch-meta"><strong>300</strong><span>#67fdfb</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#34fdfa"></div><div class="swatch-meta"><strong>400</strong><span>#34fdfa</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#008886"></div><div class="swatch-meta"><strong>500</strong><span>#008886</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#006c6b"></div><div class="swatch-meta"><strong>600</strong><span>#006c6b</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#005150"></div><div class="swatch-meta"><strong>700</strong><span>#005150</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#003635"></div><div class="swatch-meta"><strong>800</strong><span>#003635</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#001b1a"></div><div class="swatch-meta"><strong>900</strong><span>#001b1a</span></div></div>
+                  <div class="swatch"><div class="swatch-color" style="background:#000d0d"></div><div class="swatch-meta"><strong>950</strong><span>#000d0d</span></div></div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                  <h3>Cores do Manual (2018)</h3>
+                  <p>Valores RGB extraídos do documento “Uso da Marca”.</p>
+                  <div class="palette" style="margin-top: 12px; grid-template-columns: repeat(3, minmax(0, 1fr))">
+                    <div class="swatch"><div class="swatch-color" style="background:#283F75"></div><div class="swatch-meta"><strong>Azul</strong><span>#283F75</span></div></div>
+                    <div class="swatch"><div class="swatch-color" style="background:#238E89"></div><div class="swatch-meta"><strong>Teal</strong><span>#238E89</span></div></div>
+                    <div class="swatch"><div class="swatch-color" style="background:#2ABDA2"></div><div class="swatch-meta"><strong>Teal claro</strong><span>#2ABDA2</span></div></div>
+                    <div class="swatch"><div class="swatch-color" style="background:#767171"></div><div class="swatch-meta"><strong>Cinza</strong><span>#767171</span></div></div>
+                    <div class="swatch"><div class="swatch-color" style="background:#A6A6A6"></div><div class="swatch-meta"><strong>Cinza claro</strong><span>#A6A6A6</span></div></div>
+                  </div>
+                </div>
+                <!--
+                <div class="card">
+                  <h3>MaxLine (Manual 2018)</h3>
+                  <p>Paleta para a linha MaxLine conforme manual.</p>
+                  <div class="palette" style="margin-top: 12px; grid-template-columns: repeat(2, minmax(0, 1fr))">
+                    <div class="swatch"><div class="swatch-color" style="background:#7297B4"></div><div class="swatch-meta"><strong>Azul</strong><span>#7297B4</span></div></div>
+                    <div class="swatch"><div class="swatch-color" style="background:#238E89"></div><div class="swatch-meta"><strong>Teal</strong><span>#238E89</span></div></div>
+                  </div>
+                </div>
+                -->
+              </div>
+            </div>
+          </section>
+
+          <section class="section transition-shadow duration-300 scroll-mt-24" id="brand-typography" data-toc="05">
+            <div class="section-head">
+              <div>
+                <h2>BrandTypography</h2>
+                <p>Fonte oficial (Open Sans) e recomendações de peso para uso consistente.</p>
+              </div>
+              <div class="section-badge">05 • Brand</div>
+            </div>
+            <div class="section-body">
+              <div class="grid-2">
+                <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                  <h3>Fonte</h3>
+                  <p>Open Sans é a fonte padrão utilizada na marca MaxProcess.</p>
+                  <div class="type-sample" style="margin-top: 12px">
+                    <div class="type-line">
+                      <small>Display</small>
+                      <strong style="font-size: 34px; line-height: 1.05">AaBbCc 123</strong>
+                    </div>
+                    <div class="type-line">
+                      <small>Texto</small>
+                      <strong style="font-size: 18px; line-height: 1.2; letter-spacing: -0.02em">Automação inteligente para processos mais produtivos.</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                  <h3>Pesos recomendados</h3>
+                  <p>Use pesos para reforçar hierarquia sem depender apenas de tamanho.</p>
+                  <div class="type-sample" style="margin-top: 12px">
+                    <div class="type-line"><small>Light 300</small><strong style="font-weight:300;font-size:18px;color:var(--fg)">Open Sans</strong></div>
+                    <div class="type-line"><small>Regular 400</small><strong style="font-weight:400;font-size:18px;color:var(--fg)">Open Sans</strong></div>
+                    <div class="type-line"><small>Semibold 600</small><strong style="font-weight:600;font-size:18px;color:var(--fg)">Open Sans</strong></div>
+                    <div class="type-line"><small>Bold 700</small><strong style="font-weight:700;font-size:18px;color:var(--fg)">Open Sans</strong></div>
+                    <div class="type-line"><small>ExtraBold 800</small><strong style="font-weight:800;font-size:18px;color:var(--fg)">Open Sans</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section transition-shadow duration-300 scroll-mt-24" id="typography" data-toc="06">
+            <div class="section-head">
+              <div>
+                <h2>Typography</h2>
+                <p>Escala tipográfica para hierarquia consistente em interfaces e materiais.</p>
+              </div>
+              <div class="section-badge">06 • Escala</div>
+            </div>
+            <div class="section-body">
+              <div class="card transition-transform duration-200 ease-out hover:-translate-y-0.5">
+                <h3>Escala tipográfica (exemplo)</h3>
+                <p>Escala base para UI. Ajuste por contexto, mas preserve relações (título > subtítulo > corpo).</p>
+                <div class="type-sample" style="margin-top: 12px">
+                  <div class="type-line"><small>Heading 1</small><strong style="font-size:34px;line-height:1.08">Título principal</strong></div>
+                  <div class="type-line"><small>Heading 2</small><strong style="font-size:28px;line-height:1.12">Título secundário</strong></div>
+                  <div class="type-line"><small>Heading 3</small><strong style="font-size:22px;line-height:1.18">Título de seção</strong></div>
+                  <div class="type-line"><small>Body</small><strong style="font-size:16px;line-height:1.55;color:var(--fg);font-weight:600">Texto padrão para leitura e descrições.</strong></div>
+                  <div class="type-line"><small>Caption</small><strong style="font-size:12px;line-height:1.4;color:var(--muted);font-weight:700">Texto auxiliar / legenda.</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="footer">
+              <div>© 2026 MaxProcess • Manual da Marca</div>
+            
+            </div>
+          </section>
+        </div>
+
+        <aside class="toc" aria-label="Conteúdo">
+          <button class="toc-toggle flex items-center justify-end" type="button" data-toc-toggle aria-expanded="true">
+            
+            <svg class="icon icon--collapse" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14 7l-5 5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="icon icon--expand" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M10 7l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 12h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+            </svg>
+          </button>
+          <div class="toc-collapsed-label">Conteúdo</div>
+          <div class="toc-content transition-all duration-700 ease-out opacity-100 translate-x-0 delay-150" data-toc-content>
+            <div class="toc-title">Conteúdo</div>
+            <a href="#brand" data-toc-link="brand"><span>Brand</span><small>01</small></a>
+            <a href="#brand-usage" data-toc-link="brand-usage"><span>BrandUsage</span><small>02</small></a>
+            <a href="#brand-logos" data-toc-link="brand-logos"><span>BrandLogos</span><small>03</small></a>
+            <a href="#colors" data-toc-link="colors"><span>Colors</span><small>04</small></a>
+            <a href="#brand-typography" data-toc-link="brand-typography"><span>BrandTypography</span><small>05</small></a>
+            <a href="#typography" data-toc-link="typography"><span>Typography</span><small>06</small></a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+      const links = Array.from(document.querySelectorAll('[data-toc-link]'));
+      const sections = links
+        .map((l) => document.getElementById(l.getAttribute('data-toc-link')))
+        .filter(Boolean);
+
+      const sidebarKey = 'manualMarca:tocCollapsed';
+      const toggleBtn = document.querySelector('[data-toc-toggle]');
+      const tocContent = document.querySelector('[data-toc-content]');
+
+      const applyCollapsed = (collapsed) => {
+        document.body.classList.toggle('toc-collapsed', collapsed);
+        if (!toggleBtn) return;
+        toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        toggleBtn.title = collapsed ? 'Expandir' : 'Recolher';
+        const label = toggleBtn.querySelector('span');
+        if (label) label.textContent = collapsed ? 'Expandir' : 'Recolher';
+        if (tocContent) {
+          tocContent.classList.toggle('delay-150', !collapsed);
+          tocContent.classList.toggle('delay-0', collapsed);
+          tocContent.classList.toggle('opacity-0', collapsed);
+          tocContent.classList.toggle('translate-x-2', collapsed);
+          tocContent.classList.toggle('pointer-events-none', collapsed);
+          tocContent.classList.toggle('select-none', collapsed);
+        }
+      };
+
+      applyCollapsed(localStorage.getItem(sidebarKey) === '1');
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const next = !document.body.classList.contains('toc-collapsed');
+          applyCollapsed(next);
+          localStorage.setItem(sidebarKey, next ? '1' : '0');
+        });
+      }
+
+      const setActive = (id) => {
+        links.forEach((l) => l.setAttribute('data-active', l.getAttribute('data-toc-link') === id ? 'true' : 'false'));
+      };
+
+      if (sections.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (visible && visible.target && visible.target.id) setActive(visible.target.id);
+          },
+          { root: null, threshold: [0.18, 0.24, 0.32, 0.4], rootMargin: '-30% 0px -55% 0px' }
+        );
+        sections.forEach((s) => io.observe(s));
+        setActive(sections[0].id);
+      }
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<!-- 
+  Design System Studio - MaxProcess
+  Note: This file uses CDNs for Tailwind CSS and Babel Standalone for easy portability.
+  Warnings about production usage of CDNs are expected in the console.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaxProcess - Design System Studio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.lineicons.com/5.1/line/lineicons.css" rel="stylesheet">
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          primary: {
+            50: 'var(--primary-50)',
+            100: 'var(--primary-100)',
+            200: 'var(--primary-200)',
+            300: 'var(--primary-300)',
+            400: 'var(--primary-400)',
+            500: 'var(--primary-500)',
+            600: 'var(--primary-600)',
+            700: 'var(--primary-700)',
+            800: 'var(--primary-800)',
+            900: 'var(--primary-900)',
+            950: 'var(--primary-950)',
+          },
+        },
+      },
+    },
+  }
+</script>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+<style>
+  :root {
+    --primary-50: #e5f1ff;
+    --primary-100: #cce4fe;
+    --primary-200: #99c9ff;
+    --primary-300: #65afff;
+    --primary-400: #3294ff;
+    --primary-500: #003066;
+    --primary-600: #002751;
+    --primary-700: #001d3d;
+    --primary-800: #001328;
+    --primary-900: #000914;
+    --primary-950: #00040a;
+  }
+
+  [data-theme="teal"] {
+    --primary-50: #e5fefe;
+    --primary-100: #ccfefd;
+    --primary-200: #99fefc;
+    --primary-300: #67fdfb;
+    --primary-400: #34fdfa;
+    --primary-500: #008886;
+    --primary-600: #006c6b;
+    --primary-700: #005150;
+    --primary-800: #003635;
+    --primary-900: #001b1a;
+    --primary-950: #000d0d;
+  }
+
+  [data-theme="blue"] {
+    --primary-50: #e5f1ff;
+    --primary-100: #cce4fe;
+    --primary-200: #99c9ff;
+    --primary-300: #65afff;
+    --primary-400: #3294ff;
+    --primary-500: #003066;
+    --primary-600: #002751;
+    --primary-700: #001d3d;
+    --primary-800: #001328;
+    --primary-900: #000914;
+    --primary-950: #00040a;
+  }
+
+  [data-theme="rose"] {
+    --primary-50: #fff1f2;
+    --primary-100: #ffe4e6;
+    --primary-200: #fecdd3;
+    --primary-300: #fda4af;
+    --primary-400: #fb7185;
+    --primary-500: #f43f5e;
+    --primary-600: #e11d48;
+    --primary-700: #be123c;
+    --primary-800: #9f1239;
+    --primary-900: #881337;
+    --primary-950: #4c0519;
+  }
+
+  [data-theme="indigo"] {
+    --primary-50: #eef2ff;
+    --primary-100: #e0e7ff;
+    --primary-200: #c7d2fe;
+    --primary-300: #a5b4fc;
+    --primary-400: #818cf8;
+    --primary-500: #6366f1;
+    --primary-600: #4f46e5;
+    --primary-700: #4338ca;
+    --primary-800: #3730a3;
+    --primary-900: #312e81;
+    --primary-950: #1e1b4b;
+  }
+
+  [data-theme="emerald"] {
+    --primary-50: #ecfdf5;
+    --primary-100: #d1fae5;
+    --primary-200: #a7f3d0;
+    --primary-300: #6ee7b7;
+    --primary-400: #34d399;
+    --primary-500: #10b981;
+    --primary-600: #059669;
+    --primary-700: #047857;
+    --primary-800: #065f46;
+    --primary-900: #064e3b;
+    --primary-950: #022c22;
+  }
+
+  [data-theme="amber"] {
+    --primary-50: #fffbeb;
+    --primary-100: #fef3c7;
+    --primary-200: #fde68a;
+    --primary-300: #fcd34d;
+    --primary-400: #fbbf24;
+    --primary-500: #f59e0b;
+    --primary-600: #d97706;
+    --primary-700: #b45309;
+    --primary-800: #92400e;
+    --primary-900: #78350f;
+    --primary-950: #451a03;
+  }
+
+  [data-theme="violet"] {
+    --primary-50: #f5f3ff;
+    --primary-100: #ede9fe;
+    --primary-200: #ddd6fe;
+    --primary-300: #c4b5fd;
+    --primary-400: #a78bfa;
+    --primary-500: #8b5cf6;
+    --primary-600: #7c3aed;
+    --primary-700: #6d28d9;
+    --primary-800: #5b21b6;
+    --primary-900: #4c1d95;
+    --primary-950: #2e1065;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Mono&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+  body { 
+    font-family: 'Open Sans', sans-serif; 
+    @apply transition-colors duration-300;
+  }
+
+  .dark body {
+    background-color: #020617;
+    color: #f8fafc;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 dark:bg-slate-800 rounded-full;
+  }
+
+  .code-block {
+    @apply bg-slate-950 text-slate-50 rounded-md font-mono text-xs overflow-hidden border border-slate-800;
+  }
+
+  .glass {
+    @apply bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800;
+  }
+
+  .card-preview {
+    @apply bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm overflow-hidden transition-all;
+  }
+
+  .nav-link-active {
+    @apply bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100 font-medium;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-50 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-200 font-medium rounded-md transition-all;
+  }
+
+  .btn-outline {
+    @apply px-4 py-2 border border-slate-200 hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium rounded-md transition-all;
+  }
+
+  @keyframes shiny {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .shiny-text {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    background-size: 200% 100%;
+    animation: shiny 3s infinite linear;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .electric-border {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .electric-border::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, var(--primary-500), transparent 30%);
+    animation: rotate 4s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .aurora-bg {
+    background: linear-gradient(125deg, #3b82f6 0%, #8b5cf6 33%, #ec4899 66%, #f59e0b 100%);
+    background-size: 400% 400%;
+    animation: aurora 15s ease infinite;
+  }
+
+  @keyframes aurora {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes boltshiftFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes boltshiftPulse {
+    0% { opacity: 0.45; transform: scale(0.98); }
+    50% { opacity: 0.75; transform: scale(1.02); }
+    100% { opacity: 0.45; transform: scale(0.98); }
+  }
+
+  @keyframes boltshiftDash {
+    0% { stroke-dashoffset: 120; opacity: 0.35; }
+    50% { opacity: 0.75; }
+    100% { stroke-dashoffset: 0; opacity: 0.35; }
+  }
+
+  .boltshift-grid {
+    background-image: radial-gradient(rgba(0, 136, 134, 0.18) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(circle at 50% 40%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 72%);
+  }
+
+  .boltshift-line {
+    stroke-dasharray: 6 10;
+    animation: boltshiftDash 2.6s ease-in-out infinite;
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50 antialiased">
+<div id="app"></div>
+
+<script type="text/babel">
+// Robust check for Framer Motion global
+const FM = window.Motion || window.framerMotion || {};
+const motion = FM.motion || { div: 'div', span: 'span', button: 'button', nav: 'nav', h2: 'h2' };
+const AnimatePresence = FM.AnimatePresence || React.Fragment;
+
+const ComponentExamples = {
+  Overview: () => {
+    const [query, setQuery] = React.useState('');
+    const [openFirstCount, setOpenFirstCount] = React.useState(8);
+
+    const allNames = React.useMemo(() => {
+      if (typeof COMPONENTS !== 'undefined' && Array.isArray(COMPONENTS)) {
+        return COMPONENTS.filter(n => n !== 'Overview');
+      }
+      return Object.keys(ComponentExamples).filter(n => n !== 'Overview');
+    }, []);
+
+    const normalizedQuery = query.trim().toLowerCase();
+    const filtered = normalizedQuery
+      ? allNames.filter(n => n.toLowerCase().includes(normalizedQuery))
+      : allNames;
+
+    return (
+      <div className="space-y-6 w-full max-w-6xl">
+        <div className="card-preview p-4 sm:p-6 md:p-8 space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-end gap-4">
+            <div className="space-y-1 flex-1 min-w-0">
+              <h3 className="text-lg sm:text-xl font-bold">Visão Geral</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">
+                Lista completa de componentes em uma única página. Expanda para visualizar e copiar rapidamente.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Buscar componente (ex.: Button, Hero, Modal)"
+                className="w-full sm:w-[320px] px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-sm outline-none focus:ring-2 focus:ring-primary-600"
+              />
+              <select
+                value={String(openFirstCount)}
+                onChange={(e) => setOpenFirstCount(Number(e.target.value))}
+                className="w-full sm:w-[220px] px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-sm outline-none focus:ring-2 focus:ring-primary-600"
+              >
+                {[0, 4, 8, 12, 20].map(n => (
+                  <option key={n} value={String(n)}>{n === 0 ? 'Tudo recolhido' : `Abrir primeiros ${n}`}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{filtered.length} componentes</p>
+            <button
+              type="button"
+              onClick={() => copy(filtered.join('\n'), 'Lista')}
+              className="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-primary-600 transition-colors"
+            >
+              Copiar lista
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {filtered.map((name, index) => {
+            const Example = ComponentExamples[name] || (() => <div className="text-sm text-slate-500">Exemplo não disponível.</div>);
+            return (
+              <details key={name} className="card-preview" open={index < openFirstCount}>
+                <summary className="cursor-pointer select-none px-4 py-3 flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold truncate">{name}</p>
+                    <p className="text-xs text-slate-500 truncate">Clique para expandir</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); copy(name, 'Nome'); }}
+                    className="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-primary-600 transition-colors shrink-0"
+                    title="Copiar nome do componente"
+                  >
+                    Copiar
+                  </button>
+                </summary>
+                <div className="border-t border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-950/30 overflow-hidden">
+                  <div className="w-full overflow-auto">
+                    <div className="min-w-[320px] flex justify-center">
+                      <Example />
+                    </div>
+                  </div>
+                </div>
+              </details>
+            );
+          })}
+        </div>
+      </div>
+    );
+  },
+  BrandPalette: () => (
+    <div className="space-y-12 w-full max-w-4xl">
+      <div className="space-y-4">
+        <h3 className="text-xl font-bold border-b border-slate-200 dark:border-slate-800 pb-2">MaxProcess Blue (Primária)</h3>
+        <p className="text-sm text-slate-500">Cor principal da marca - Azul corporativo</p>
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+          {[
+            {l: '50', h: '#e5f1ff'}, {l: '100', h: '#cce4fe'}, {l: '200', h: '#99c9ff'},
+            {l: '300', h: '#65afff'}, {l: '400', h: '#3294ff'}, {l: '500', h: '#003066'},
+            {l: '600', h: '#002751'}, {l: '700', h: '#001d3d'}, {l: '800', h: '#001328'},
+            {l: '900', h: '#000914'}, {l: '950', h: '#00040a'}
+          ].map(c => (
+            <div key={c.l} className="group relative">
+              <div className="h-16 rounded-md border border-slate-200 dark:border-slate-800" style={{backgroundColor: c.h}}></div>
+              <div className="mt-1 flex flex-col">
+                <span className="text-[10px] font-bold">{c.l}</span>
+                <span className="text-[8px] font-mono text-slate-400 uppercase">{c.h}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <h3 className="text-xl font-bold border-b border-slate-200 dark:border-slate-800 pb-2">MaxProcess Teal (Secundária)</h3>
+        <p className="text-sm text-slate-500">Cor de destaque - Teal/Ciano corporativo</p>
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
+          {[
+            {l: '50', h: '#e5fefe'}, {l: '100', h: '#ccfefd'}, {l: '200', h: '#99fefc'},
+            {l: '300', h: '#67fdfb'}, {l: '400', h: '#34fdfa'}, {l: '500', h: '#008886'},
+            {l: '600', h: '#006c6b'}, {l: '700', h: '#005150'}, {l: '800', h: '#003635'},
+            {l: '900', h: '#001b1a'}, {l: '950', h: '#000d0d'}
+          ].map(c => (
+            <div key={c.l} className="group relative">
+              <div className="h-16 rounded-md border border-slate-200 dark:border-slate-800" style={{backgroundColor: c.h}}></div>
+              <div className="mt-1 flex flex-col">
+                <span className="text-[10px] font-bold">{c.l}</span>
+                <span className="text-[8px] font-mono text-slate-400 uppercase">{c.h}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="card-preview p-8 space-y-6">
+        <div className="space-y-2">
+          <h3 className="text-xl font-bold">Cores do Manual (2018)</h3>
+          <p className="text-sm text-slate-500">Valores RGB extraídos do documento “Uso da Marca” (13/04/2018).</p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          {[
+            { n: 'Azul', rgb: '40 63 117', hex: '#283F75' },
+            { n: 'Teal', rgb: '35 142 137', hex: '#238E89' },
+            { n: 'Teal Claro', rgb: '42 189 162', hex: '#2ABDA2' },
+            { n: 'Cinza', rgb: '118 113 113', hex: '#767171' },
+            { n: 'Cinza Claro', rgb: '166 166 166', hex: '#A6A6A6' }
+          ].map(c => (
+            <div key={c.n} className="space-y-2">
+              <div className="h-16 rounded-md border border-slate-200 dark:border-slate-800" style={{ backgroundColor: c.hex }}></div>
+              <div className="space-y-0.5">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{c.n}</p>
+                <p className="text-[10px] font-mono text-slate-400">{c.hex}</p>
+                <p className="text-[10px] font-mono text-slate-400">RGB {c.rgb}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="h-px bg-slate-100 dark:bg-slate-800"></div>
+        <div className="space-y-3">
+          <h4 className="text-sm font-bold">MaxLine (Manual 2018)</h4>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {[
+              { n: 'Azul', rgb: '114 151 180', hex: '#7297B4' },
+              { n: 'Teal', rgb: '35 142 137', hex: '#238E89' }
+            ].map(c => (
+              <div key={c.n} className="space-y-2">
+                <div className="h-16 rounded-md border border-slate-200 dark:border-slate-800" style={{ backgroundColor: c.hex }}></div>
+                <div className="space-y-0.5">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{c.n}</p>
+                  <p className="text-[10px] font-mono text-slate-400">{c.hex}</p>
+                  <p className="text-[10px] font-mono text-slate-400">RGB {c.rgb}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
+  BrandTypography: () => (
+    <div className="space-y-8 w-full max-w-4xl">
+      <div className="card-preview p-8 space-y-6">
+        <div className="space-y-2">
+          <h4 className="text-xs font-bold uppercase tracking-widest text-primary-600">Font Family</h4>
+          <p className="text-3xl font-bold tracking-tight">Open Sans</p>
+        </div>
+        <div className="space-y-4 text-slate-600 dark:text-slate-400">
+          <p className="text-sm leading-relaxed">
+            A fonte padrão utilizada em toda a marca MaxProcess é a <strong>Open Sans</strong>, uma tipografia moderna, clara e altamente legível.
+          </p>
+          <div className="space-y-2">
+            <p className="text-7xl font-light italic">AaBbCc 123</p>
+            <p className="text-7xl font-normal">AaBbCc 123</p>
+            <p className="text-7xl font-semibold">AaBbCc 123</p>
+            <p className="text-7xl font-bold">AaBbCc 123</p>
+            <p className="text-7xl font-extrabold">AaBbCc 123</p>
+          </div>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="card-preview p-6 space-y-2">
+          <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Tamanhos</h5>
+          <div className="space-y-2">
+            <p className="text-4xl font-bold">Heading 1</p>
+            <p className="text-3xl font-bold">Heading 2</p>
+            <p className="text-2xl font-bold">Heading 3</p>
+            <p className="text-xl font-bold">Heading 4</p>
+            <p className="text-base">Body text standard</p>
+            <p className="text-sm">Small body text</p>
+            <p className="text-xs">Caption / Extra small</p>
+          </div>
+        </div>
+        <div className="card-preview p-6 space-y-2">
+          <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pesos</h5>
+          <div className="space-y-2">
+            <p className="font-light text-xl">Light 300</p>
+            <p className="font-normal text-xl">Regular 400</p>
+            <p className="font-medium text-xl">Medium 500</p>
+            <p className="font-semibold text-xl">Semibold 600</p>
+            <p className="font-bold text-xl">Bold 700</p>
+            <p className="font-extrabold text-xl">Extra Bold 800</p>
+            <p className="font-normal italic text-xl">Italic Regular</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
+  BrandUsage: () => (
+    <div className="space-y-6 sm:space-y-8 w-full max-w-4xl">
+      <div className="card-preview p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
+        <div className="space-y-2">
+          <h3 className="text-lg sm:text-xl font-bold">Sobre a Marca</h3>
+          <p className="text-sm text-slate-500 leading-relaxed">
+            A marca é a identidade da empresa e possui um grande valor. Com ela, fazemos um rápido reconhecimento da empresa/produto.
+          </p>
+        </div>
+        <div className="space-y-3">
+          <h4 className="text-sm font-bold">Tipos de marca</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 space-y-2 min-w-0">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Nominativa</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Marca constituída por uma ou mais palavras, ou combinação de letras e/ou números.</p>
+              <p className="text-[11px] font-mono text-slate-400">Ex.: Twitter</p>
+            </div>
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 space-y-2 min-w-0">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Figurativa</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Marca constituída por uma ou mais imagens. Possui sua forma e cores.</p>
+              <p className="text-[11px] font-mono text-slate-400">Ex.: —</p>
+            </div>
+            <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 space-y-2 min-w-0">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Mista</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Combinação das marcas nominativas e figurativas. A escrita pode ser feita de modo estilizado ou fantasioso.</p>
+              <p className="text-[11px] font-mono text-slate-400">Ex.: —</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="card-preview p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
+        <div className="space-y-2">
+          <h3 className="text-lg sm:text-xl font-bold">Uso da Marca</h3>
+          <p className="text-sm text-slate-500 leading-relaxed">No intuito de manter a identidade visual da marca MaxProcess, por favor:</p>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+          <div className="space-y-3 min-w-0">
+            <h4 className="text-sm font-bold">Aplicação do logo</h4>
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <p>Utilizar logo colorido em fundo claro e logo branco em fundo escuro.</p>
+              <p>Nunca alterar a imagem do logo.</p>
+            </div>
+          </div>
+          <div className="space-y-3 min-w-0">
+            <h4 className="text-sm font-bold">Arquivos e cores</h4>
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <p>Utilizar preferencialmente as cores RGB em todos os templates de documentos e apresentações corporativas.</p>
+              <p>Logo está em vetor, para não perder resolução quando ampliada ou reduzida.</p>
+              <p>Por isso, inserir sempre a imagem .png disponível.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="card-preview p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
+        <h3 className="text-lg sm:text-xl font-bold">Identidade Escrita</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <div className="space-y-3 min-w-0">
+            <h4 className="text-sm font-bold">MaxProcess</h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600">Certo</p>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950">
+                  <p className="text-base sm:text-lg font-bold">MaxProcess</p>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-rose-600">Errado</p>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 space-y-1">
+                  {['Max process', 'Max Process', 'Maxprocess', 'maxprocess'].map(t => (
+                    <p key={t} className="text-xs sm:text-sm text-slate-500">{t}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="space-y-3 min-w-0">
+            <h4 className="text-sm font-bold">MaxLine</h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600">Certo</p>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950">
+                  <p className="text-base sm:text-lg font-bold">MaxLine</p>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-rose-600">Errado</p>
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 space-y-1">
+                  {['Max line', 'Max Line', 'Maxline', 'maxline'].map(t => (
+                    <p key={t} className="text-xs sm:text-sm text-slate-500">{t}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
+  Icons: () => (
+    (() => {
+      const [icons, setIcons] = React.useState([]);
+      const [query, setQuery] = React.useState('');
+      const [visibleCount, setVisibleCount] = React.useState(180);
+      const [loading, setLoading] = React.useState(true);
+      const [loadError, setLoadError] = React.useState('');
+
+      React.useEffect(() => {
+        let cancelled = false;
+        const url = 'https://cdn.lineicons.com/5.1/line/lineicons.css';
+
+        const run = async () => {
+          try {
+            setLoading(true);
+            setLoadError('');
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const css = await res.text();
+            const re = /\.lni\.lni-([a-z0-9-]+):before/g;
+            const found = new Set();
+            let match;
+            while ((match = re.exec(css)) !== null) {
+              found.add(`lni-${match[1]}`);
+            }
+            const list = Array.from(found).sort((a, b) => a.localeCompare(b));
+            if (!cancelled) setIcons(list);
+          } catch (e) {
+            if (!cancelled) setLoadError('Não foi possível carregar a lista completa de ícones.');
+          } finally {
+            if (!cancelled) setLoading(false);
+          }
+        };
+
+        run();
+        return () => { cancelled = true; };
+      }, []);
+
+      React.useEffect(() => {
+        setVisibleCount(180);
+      }, [query]);
+
+      const normalizedQuery = query.trim().toLowerCase();
+      const filteredIcons = normalizedQuery
+        ? icons.filter(i => i.toLowerCase().includes(normalizedQuery))
+        : icons;
+      const visibleIcons = filteredIcons.slice(0, visibleCount);
+      const canLoadMore = visibleCount < filteredIcons.length;
+
+      return (
+        <div className="space-y-8 w-full max-w-4xl">
+          <div className="card-preview p-4 sm:p-6 md:p-8 space-y-6">
+            <div className="space-y-2">
+              <h3 className="text-lg sm:text-xl font-bold">Ícones (Lineicons)</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">
+                Use classes <span className="font-mono">lni</span> + nome do ícone (ex.: <span className="font-mono">lni-agenda</span>). Toque em um ícone para copiar o snippet HTML.
+              </p>
+            </div>
+
+            <div className="code-block p-4 overflow-auto">
+              <pre className="text-[11px] leading-relaxed text-primary-200"><code>{`<!-- 1) Inclua o CSS no <head> -->
+<link href="https://cdn.lineicons.com/5.1/line/lineicons.css" rel="stylesheet">
+
+<!-- 2) Use no HTML -->
+<i class="lni lni-agenda"></i>`}</code></pre>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex-1 min-w-0">
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Buscar ícone (ex.: arrow, alarm, agenda)"
+                  className="w-full px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-sm outline-none focus:ring-2 focus:ring-primary-600"
+                />
+              </div>
+              <div className="flex items-center justify-between sm:justify-end gap-3">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  {loading ? 'Carregando…' : `${filteredIcons.length} ícones`}
+                </span>
+                {!loading && icons.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => copy(`<i class="lni ${filteredIcons[0] || 'lni-agenda'}"></i>`, 'Lineicons')}
+                    className="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-primary-600 transition-colors"
+                    title="Copiar exemplo"
+                  >
+                    Copiar exemplo
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {loadError && (
+              <div className="rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 p-4">
+                <p className="text-sm text-rose-700 dark:text-rose-300">{loadError}</p>
+              </div>
+            )}
+
+            {!loadError && !loading && filteredIcons.length === 0 && (
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-6">
+                <p className="text-sm text-slate-500">Nenhum ícone encontrado.</p>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3">
+              {visibleIcons.map(icon => (
+                <button
+                  key={icon}
+                  onClick={() => copy(`<i class="lni ${icon}"></i>`, 'Lineicons')}
+                  className="group rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3 flex flex-col items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+                  title="Copiar snippet"
+                  type="button"
+                >
+                  <i className={`lni ${icon} text-xl text-slate-900 dark:text-slate-50`}></i>
+                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 text-center truncate w-full">{icon}</span>
+                </button>
+              ))}
+            </div>
+
+            {canLoadMore && (
+              <div className="flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(v => Math.min(v + 180, filteredIcons.length))}
+                  className="btn-outline"
+                >
+                  Carregar mais
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    })()
+  ),
+  GettingStarted: () => (
+    <div className="space-y-8 w-full max-w-4xl">
+      <div className="card-preview p-4 sm:p-6 md:p-8 space-y-6">
+        <div className="space-y-2">
+          <h3 className="text-lg sm:text-xl font-bold">Como usar este Design System</h3>
+          <p className="text-sm text-slate-500 leading-relaxed">
+            Este studio é uma vitrine. Em projeto real, você leva tokens (cores), estilos (Tailwind) e componentes (React/Angular) para seu stack.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 space-y-3 min-w-0">
+            <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Obrigatório</p>
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <p>Tailwind CSS (ou equivalente) para utilitários de layout/estilo.</p>
+              <p>Tokens de cor via CSS variables (<span className="font-mono">--primary-*</span>) para suportar temas.</p>
+              <p>Fonte “Open Sans” para tipografia da marca.</p>
+            </div>
+          </div>
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950 space-y-3 min-w-0">
+            <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Opcional</p>
+            <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <p>Framer Motion para componentes animados (TiltedCard, AnimatedList, etc.).</p>
+              <p>Lineicons para ícones (via CDN ou pacote, conforme seu setup).</p>
+              <p>Fonte “Fira Mono” para trechos de código.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden">
+            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-sm font-bold truncate">Tailwind + tokens de cor</p>
+                <p className="text-xs text-slate-500 truncate">Configure dark mode por class e mapeie cores em CSS variables.</p>
+              </div>
+              <button type="button" onClick={() => copy(`// tailwind.config.js\nmodule.exports = {\n  darkMode: 'class',\n  theme: {\n    extend: {\n      colors: {\n        primary: {\n          50: 'var(--primary-50)',\n          100: 'var(--primary-100)',\n          200: 'var(--primary-200)',\n          300: 'var(--primary-300)',\n          400: 'var(--primary-400)',\n          500: 'var(--primary-500)',\n          600: 'var(--primary-600)',\n          700: 'var(--primary-700)',\n          800: 'var(--primary-800)',\n          900: 'var(--primary-900)',\n          950: 'var(--primary-950)'\n        }\n      }\n    }\n  }\n}\n\n/* tokens (exemplo) */\n:root {\n  --primary-500: #003066;\n}\n[data-theme=\"teal\"] {\n  --primary-500: #008886;\n}`,'Config') } className="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-primary-600 transition-colors shrink-0">
+                Copiar
+              </button>
+            </div>
+            <div className="p-4">
+              <div className="code-block p-4 overflow-auto max-h-[260px]">
+                <pre className="text-[11px] leading-relaxed"><code>{`// tailwind.config.js
+module.exports = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'var(--primary-50)',
+          100: 'var(--primary-100)',
+          200: 'var(--primary-200)',
+          300: 'var(--primary-300)',
+          400: 'var(--primary-400)',
+          500: 'var(--primary-500)',
+          600: 'var(--primary-600)',
+          700: 'var(--primary-700)',
+          800: 'var(--primary-800)',
+          900: 'var(--primary-900)',
+          950: 'var(--primary-950)'
+        }
+      }
+    }
+  }
+}
+
+/* tokens (exemplo) */
+:root {
+  --primary-500: #003066;
+}
+[data-theme="teal"] {
+  --primary-500: #008886;
+}`}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden">
+            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-sm font-bold truncate">Dependências por stack</p>
+                <p className="text-xs text-slate-500 truncate">Escolha React ou Angular e adicione apenas o que usar.</p>
+              </div>
+            </div>
+            <div className="p-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="space-y-2 min-w-0">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-400">React</p>
+                <div className="code-block p-4 overflow-auto">
+                  <pre className="text-[11px] leading-relaxed"><code>{`npm i framer-motion
+
+// Tailwind (recomendado)
+npm i -D tailwindcss postcss autoprefixer`}</code></pre>
+                </div>
+              </div>
+              <div className="space-y-2 min-w-0">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Angular</p>
+                <div className="code-block p-4 overflow-auto">
+                  <pre className="text-[11px] leading-relaxed"><code>{`// Use Tailwind no Angular
+npm i -D tailwindcss postcss autoprefixer`}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden">
+            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-sm font-bold truncate">Assets e logos</p>
+                <p className="text-xs text-slate-500 truncate">Imagens do projeto estão em <span className="font-mono">/img</span>.</p>
+              </div>
+              <button type="button" onClick={() => copy(`public/\n  img/\n    logo_2.png\n    MaxProcessBranco.png\n    logomaxprocess_original_alt.png\n    ...`,'Assets')} className="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-primary-600 transition-colors shrink-0">
+                Copiar
+              </button>
+            </div>
+            <div className="p-4">
+              <div className="code-block p-4 overflow-auto">
+                <pre className="text-[11px] leading-relaxed"><code>{`public/
+  img/
+    logo_2.png
+    MaxProcessBranco.png
+    logomaxprocess_original_alt.png
+    ...`}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
+  BrandLogos: () => (
+    <div className="space-y-12 w-full max-w-4xl">
+      <div className="space-y-6">
+        <h3 className="text-2xl font-bold border-b border-slate-200 dark:border-slate-800 pb-2">MaxProcess Logos</h3>
+        <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-950">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="space-y-1">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Fundo Claro</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Use o logo colorido.</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Fundo Escuro</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Use o logo branco.</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Integridade</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Não altere a imagem do logo.</p>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { n: 'Original', p: 'img/logomaxprocess_original_alt.png', bg: 'bg-white' },
+            { n: 'Branco', p: 'img/MaxProcessBranco.png', bg: 'bg-slate-900' },
+            { n: 'Apenas Ícone', p: 'img/logomaxbranco_apenasicone.png', bg: 'bg-slate-900' }
+          ].map(logo => (
+            <div key={logo.n} className="space-y-2">
+              <div className={`aspect-video rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center p-8 ${logo.bg}`}>
+                <img src={logo.p} alt={logo.n} className="max-h-full max-w-full object-contain" />
+              </div>
+              <p className="text-xs font-bold text-center uppercase tracking-widest text-slate-500">{logo.n}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        <h3 className="text-2xl font-bold border-b border-slate-200 dark:border-slate-800 pb-2">MaxField Variations</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { n: 'MaxField Logo', p: 'img/MaxField logo.png', bg: 'bg-white' },
+            { n: 'MaxField Branco', p: 'img/MaxField Branco.png', bg: 'bg-slate-900' },
+            { n: 'MaxField Imagem', p: 'img/MaxField Imagem.png', bg: 'bg-white' }
+          ].map(logo => (
+            <div key={logo.n} className="space-y-2">
+              <div className={`aspect-video rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center p-8 ${logo.bg}`}>
+                <img src={logo.p} alt={logo.n} className="max-h-full max-w-full object-contain" />
+              </div>
+              <p className="text-xs font-bold text-center uppercase tracking-widest text-slate-500">{logo.n}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        <h3 className="text-2xl font-bold border-b border-slate-200 dark:border-slate-800 pb-2">Product & Vertical Logos</h3>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          {[
+            { n: 'Academy', p: 'img/Max Academy.png' },
+            { n: 'Energia', p: 'img/MaxLine Energia.png' },
+            { n: 'Saneamento', p: 'img/MaxLine Saneamento.png' },
+            { n: 'Telecom', p: 'img/MaxLine Telecom.png' },
+            { n: 'Vendas', p: 'img/MaxLine Vendas.png' },
+            { n: 'MaxLine Original', p: 'img/logomaxline_original.png' },
+            { n: 'MaxLine Branco', p: 'img/logomaxline_branco.png', bg: 'bg-slate-900' }
+          ].map(logo => (
+            <div key={logo.n} className="space-y-2">
+              <div className={`aspect-square rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center p-4 ${logo.bg || 'bg-white'}`}>
+                <img src={logo.p} alt={logo.n} className="max-h-full max-w-full object-contain" />
+              </div>
+              <p className="text-[10px] font-bold text-center uppercase tracking-widest text-slate-500">{logo.n}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  ),
+  ShinyText: () => (
+    <div className="text-4xl font-black tracking-tighter text-slate-900/10 dark:text-white/10 relative">
+      DESIGN SYSTEM STUDIO
+      <span className="absolute inset-0 shiny-text text-primary-600">DESIGN SYSTEM STUDIO</span>
+    </div>
+  ),
+  TiltedCard: () => {
+    const [rotate, setRotate] = React.useState({ x: 0, y: 0 });
+    const handleMouseMove = (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientY - rect.top) / rect.height - 0.5;
+      const y = (e.clientX - rect.left) / rect.width - 0.5;
+      setRotate({ x: x * 20, y: -y * 20 });
+    };
+    return (
+      <motion.div 
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => setRotate({ x: 0, y: 0 })}
+        animate={{ rotateX: rotate.x, rotateY: rotate.y }}
+        className="w-64 h-80 bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl shadow-2xl flex items-end p-6 cursor-pointer preserve-3d"
+        style={{ perspective: 1000 }}
+      >
+        <div className="space-y-2 translate-z-10">
+          <h3 className="text-white font-bold text-xl">Interactive Tilt</h3>
+          <p className="text-white/70 text-sm">Hover over me to see the 3D effect.</p>
+        </div>
+      </motion.div>
+    );
+  },
+  AnimatedList: () => (
+    <div className="w-full max-w-sm space-y-2">
+      {[1, 2, 3, 4].map((i) => (
+        <motion.div 
+          key={i}
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: i * 0.1 }}
+          className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg flex items-center gap-4 shadow-sm"
+        >
+          <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-600 font-bold text-xs">{i}</div>
+          <div className="flex-1 h-2 bg-slate-100 dark:bg-slate-800 rounded"></div>
+        </motion.div>
+      ))}
+    </div>
+  ),
+  MagnetButton: () => {
+    const [position, setPosition] = React.useState({ x: 0, y: 0 });
+    const handleMouseMove = (e) => {
+      const { clientX, clientY, currentTarget } = e;
+      const { left, top, width, height } = currentTarget.getBoundingClientRect();
+      const x = clientX - (left + width / 2);
+      const y = clientY - (top + height / 2);
+      setPosition({ x: x * 0.3, y: y * 0.3 });
+    };
+    return (
+      <motion.button
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => setPosition({ x: 0, y: 0 })}
+        animate={{ x: position.x, y: position.y }}
+        className="px-8 py-4 bg-primary-600 text-white font-bold rounded-full shadow-lg shadow-primary-500/30 transition-shadow hover:shadow-xl active:scale-95"
+      >
+        Magnet Effect
+      </motion.button>
+    );
+  },
+  BlurText: () => {
+    const text = "Revealing modern interfaces with style";
+    return (
+      <div className="flex flex-wrap justify-center gap-x-2 max-w-md text-center">
+        {text.split(" ").map((word, i) => (
+          <motion.span
+            key={i}
+            initial={{ filter: "blur(10px)", opacity: 0, y: 10 }}
+            animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: i * 0.1 }}
+            className="text-2xl font-bold text-slate-900 dark:text-white"
+          >
+            {word}
+          </motion.span>
+        ))}
+      </div>
+    );
+  },
+  ElectricBorder: () => (
+    <div className="electric-border p-[2px] rounded-xl w-64 shadow-2xl">
+      <div className="bg-white dark:bg-slate-950 rounded-[10px] p-6 relative z-10 space-y-4">
+        <div className="w-10 h-10 rounded-lg bg-primary-600/10 flex items-center justify-center text-primary-600">
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+        <h3 className="font-bold text-lg">Neon Border</h3>
+        <p className="text-sm text-slate-500">Animated borders for high-impact components.</p>
+      </div>
+    </div>
+  ),
+  Button: () => (
+    <div className="flex flex-wrap gap-4">
+      <button className="px-4 py-2 bg-slate-900 text-slate-50 dark:bg-slate-50 dark:text-slate-900 rounded-md text-sm font-medium hover:opacity-90 transition-all">Primary</button>
+      <button className="px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-md text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Outline</button>
+      <button className="px-4 py-2 text-slate-900 dark:text-slate-100 text-sm font-medium hover:underline underline-offset-4">Ghost</button>
+      <button className="px-4 py-2 bg-primary-600 text-white rounded-md text-sm font-medium hover:opacity-90 transition-all">Brand</button>
+    </div>
+  ),
+  Input: () => (
+    <div className="w-full max-w-sm space-y-2">
+      <label className="text-xs font-medium text-slate-500 uppercase tracking-wider">Email</label>
+      <input type="email" className="w-full px-3 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-sm focus:ring-2 focus:ring-primary-500 outline-none transition-all" placeholder="m@example.com" />
+    </div>
+  ),
+  Card: () => (
+    <div className="max-w-sm card-preview p-6 space-y-4">
+      <div className="space-y-1">
+        <h3 className="text-xl font-bold tracking-tight">Notificações</h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Configure como você recebe alertas.</p>
+      </div>
+      <div className="h-px bg-slate-100 dark:bg-slate-800"></div>
+      <div className="space-y-4">
+        {[
+          { t: 'Tudo', d: 'Emails, push e SMS.' },
+          { t: 'Apenas Email', d: 'Nenhuma notificação push.' }
+        ].map(i => (
+          <div key={i.t} className="flex items-start gap-4">
+            <div className="w-4 h-4 mt-1 border border-slate-300 dark:border-slate-700 rounded-full flex items-center justify-center">
+              <div className="w-2 h-2 bg-primary-600 rounded-full opacity-0 hover:opacity-100 transition-opacity"></div>
+            </div>
+            <div>
+              <p className="text-sm font-medium leading-none">{i.t}</p>
+              <p className="text-xs text-slate-500">{i.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <button className="w-full py-2 bg-slate-900 dark:bg-slate-50 text-slate-50 dark:text-slate-900 rounded-md text-sm font-medium">Salvar</button>
+    </div>
+  ),
+  Hero: () => (
+    <div className="w-full py-24 md:py-32 flex flex-col items-center text-center space-y-8 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg">
+      <div className="space-y-4 px-6 max-w-3xl">
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
+          Design System <span className="text-primary-600">MaxProcess</span>.
+        </h1>
+        <p className="text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          Nossa biblioteca oficial de componentes para criar experiências digitais consistentes, eficientes e inteligentes.
+        </p>
+      </div>
+      <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
+        <button className="px-8 py-3 bg-slate-900 text-slate-50 dark:bg-slate-50 dark:text-slate-900 font-bold rounded-md hover:opacity-90 transition-all">
+          Ver Componentes
+        </button>
+        <button className="px-8 py-3 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 font-bold rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          Guia de Marca
+        </button>
+      </div>
+    </div>
+  ),
+  HeroBoltshift: () => (
+    <div className="w-full min-h-[820px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 relative bg-[#000914] text-slate-50">
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 boltshift-grid opacity-60"></div>
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full blur-3xl" style={{ background: 'radial-gradient(circle at 50% 50%, rgba(0,48,102,0.35) 0%, rgba(0,136,134,0.12) 38%, rgba(0,9,20,0) 70%)' }}></div>
+        <div className="absolute -bottom-64 left-1/2 -translate-x-1/2 w-[1100px] h-[700px] rounded-full blur-3xl" style={{ background: 'radial-gradient(circle at 50% 50%, rgba(0,48,102,0.30) 0%, rgba(0,136,134,0.10) 42%, rgba(0,9,20,0) 70%)' }}></div>
+        <div className="absolute inset-0 opacity-45" style={{ background: 'linear-gradient(180deg, rgba(0,9,20,0.92) 0%, rgba(0,9,20,0.35) 50%, rgba(0,9,20,0.96) 100%)' }}></div>
+      </div>
+
+      <div className="relative z-10">
+        <div className="flex items-center justify-between px-5 sm:px-7 pt-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full border border-white/10 bg-white/5 flex items-center justify-center shadow-[0_0_28px_rgba(0,136,134,0.25)]">
+              <img src="img/logomaxbranco_apenasicone.png" alt="MaxProcess" className="h-5 w-auto opacity-95" />
+            </div>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-7 text-sm text-slate-300">
+            {['Soluções', 'Produtos', 'Recursos', 'Sobre'].map(item => (
+              <a key={item} href="#" className="hover:text-slate-50 transition-colors">{item}</a>
+            ))}
+          </nav>
+
+          <button className="px-4 py-2 rounded-lg text-sm font-semibold border border-white/10 bg-white/5 hover:bg-white/10 transition-colors shadow-[0_0_28px_rgba(0,136,134,0.25)]">
+            Solicitar demo
+          </button>
+        </div>
+
+        <div className="px-6 pt-16 sm:pt-20 pb-8 flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="max-w-3xl space-y-5"
+          >
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-slate-50">
+              Automação inteligente <br className="hidden sm:block" /> para processos mais produtivos.
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+              Centralize, automatize e monitore operações com fluxos e indicadores que aceleram resultados — em um só lugar.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
+              <button className="px-6 py-3 rounded-lg font-semibold text-white transition-shadow hover:shadow-[0_0_56px_rgba(0,136,134,0.55)]" style={{ background: 'linear-gradient(90deg, #003066 0%, #008886 100%)', boxShadow: '0 0 46px rgba(0,136,134,0.35)' }}>
+                Conhecer soluções
+              </button>
+              <button className="px-6 py-3 rounded-lg font-semibold border border-slate-500/30 bg-slate-950/20 backdrop-blur-md text-slate-100 hover:bg-slate-950/30 transition-colors flex items-center gap-2">
+                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full border border-slate-400/40 bg-slate-950/20">
+                  <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                Ver demonstração
+              </button>
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="px-4 sm:px-6 pb-14 sm:pb-20">
+          <div className="mx-auto max-w-6xl relative">
+            <div className="relative h-[460px] md:h-[520px]">
+              <svg className="absolute inset-0 w-full h-full hidden md:block" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="boltshiftStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="rgba(0,136,134,0)" />
+                    <stop offset="45%" stopColor="rgba(0,136,134,0.75)" />
+                    <stop offset="100%" stopColor="rgba(0,48,102,0)" />
+                  </linearGradient>
+                </defs>
+                <path className="boltshift-line" d="M600 260 C 450 210, 360 185, 240 170" stroke="url(#boltshiftStroke)" strokeWidth="2" fill="none" />
+                <path className="boltshift-line" d="M600 260 C 750 210, 840 185, 960 170" stroke="url(#boltshiftStroke)" strokeWidth="2" fill="none" />
+                <path className="boltshift-line" d="M600 260 C 450 310, 360 335, 240 350" stroke="url(#boltshiftStroke)" strokeWidth="2" fill="none" />
+                <path className="boltshift-line" d="M600 260 C 750 310, 840 335, 960 350" stroke="url(#boltshiftStroke)" strokeWidth="2" fill="none" />
+              </svg>
+
+              <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.9, ease: 'easeOut' }}
+                  className="relative"
+                >
+                  <div className="absolute inset-0 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle at 50% 50%, rgba(0,136,134,0.55) 0%, rgba(0,48,102,0.18) 40%, rgba(0,9,20,0) 72%)', animation: 'boltshiftPulse 3.2s ease-in-out infinite' }}></div>
+                  <div className="relative w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] rounded-full border border-white/10 bg-slate-950/30 backdrop-blur-md shadow-[0_0_90px_rgba(0,136,134,0.28)] overflow-hidden">
+                    <motion.div
+                      className="absolute inset-0"
+                      animate={{ rotate: 360 }}
+                      transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
+                      style={{ background: 'conic-gradient(from 180deg, rgba(0,136,134,0) 0%, rgba(0,136,134,0.85) 30%, rgba(0,48,102,0.95) 55%, rgba(0,136,134,0) 85%)', filter: 'blur(0.2px)', opacity: 0.68 }}
+                    ></motion.div>
+                    <div className="absolute inset-6 rounded-full border border-white/10 bg-slate-950/60"></div>
+                    <div className="absolute inset-0 rounded-full" style={{ boxShadow: 'inset 0 0 120px rgba(0,9,20,0.88)' }}></div>
+                  </div>
+                </motion.div>
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0, x: -16, y: -10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.05, ease: 'easeOut' }}
+                className="hidden md:block absolute left-10 top-16 w-[320px] rounded-2xl border border-slate-500/25 bg-slate-950/25 backdrop-blur-md shadow-[0_0_60px_rgba(0,136,134,0.10)]"
+                style={{ animation: 'boltshiftFloat 6s ease-in-out infinite' }}
+              >
+                <div className="p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold text-slate-200">Tarefas</p>
+                    <span className="text-[10px] text-slate-400">Em dia</span>
+                  </div>
+                  <div className="space-y-2">
+                    {['Aprovar requisições', 'Atualizar SLAs', 'Agendar auditoria'].map(t => (
+                      <div key={t} className="flex items-center justify-between gap-3">
+                        <p className="text-xs text-slate-300 truncate">{t}</p>
+                        <span className="w-5 h-5 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-[#99fefc] text-[10px] shadow-[0_0_18px_rgba(0,136,134,0.45)]">
+                          ✓
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 16, y: -10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
+                className="hidden md:block absolute right-10 top-16 w-[320px] rounded-2xl border border-slate-500/25 bg-slate-950/25 backdrop-blur-md shadow-[0_0_60px_rgba(0,48,102,0.14)]"
+                style={{ animation: 'boltshiftFloat 6s ease-in-out infinite' }}
+              >
+                <div className="p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold text-slate-200">Indicadores</p>
+                    <span className="text-[10px] text-slate-400">+18% no mês</span>
+                  </div>
+                  <div className="grid grid-cols-6 items-end gap-1 h-16">
+                    {[14, 22, 18, 32, 28, 40].map((h, i) => (
+                      <div key={i} className="rounded-md" style={{ height: `${h}px`, backgroundColor: 'rgba(0,136,134,0.45)' }}></div>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between text-[10px] text-slate-400">
+                    {['Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set'].map(m => <span key={m}>{m}</span>)}
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: -16, y: 10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
+                className="hidden md:block absolute left-10 bottom-16 w-[340px] rounded-2xl border border-slate-500/25 bg-slate-950/25 backdrop-blur-md shadow-[0_0_60px_rgba(0,48,102,0.14)]"
+                style={{ animation: 'boltshiftFloat 6.8s ease-in-out infinite' }}
+              >
+                <div className="p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold text-slate-200">Fluxos</p>
+                    <span className="text-[10px] text-slate-400">Em execução</span>
+                  </div>
+                  <div className="space-y-2">
+                    {[
+                      { t: 'Abertura de chamados', s: 'Classificar e encaminhar automaticamente' },
+                      { t: 'Aprovação de compras', s: 'Roteamento por alçada e SLA' }
+                    ].map(row => (
+                      <div key={row.t} className="rounded-xl border border-slate-500/15 bg-slate-950/30 p-3">
+                        <p className="text-xs font-semibold text-slate-200">{row.t}</p>
+                        <p className="text-[10px] text-slate-400 mt-1">{row.s}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 16, y: 10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
+                className="hidden md:block absolute right-10 bottom-16 w-[340px] rounded-2xl border border-slate-500/25 bg-slate-950/25 backdrop-blur-md shadow-[0_0_60px_rgba(0,136,134,0.10)]"
+                style={{ animation: 'boltshiftFloat 6.8s ease-in-out infinite' }}
+              >
+                <div className="p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-semibold text-slate-200">Insights</p>
+                    <span className="text-[10px] text-slate-400">Semanal</span>
+                  </div>
+                  <div className="space-y-2">
+                    {[
+                      { t: 'Alertas de SLA', s: 'Antecipe gargalos e atrasos' },
+                      { t: 'Otimização de filas', s: 'Balanceie demandas por equipe' }
+                    ].map(row => (
+                      <div key={row.t} className="flex items-start justify-between gap-3 rounded-xl border border-slate-500/15 bg-slate-950/30 p-3">
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-slate-200 truncate">{row.t}</p>
+                          <p className="text-[10px] text-slate-400 mt-1 truncate">{row.s}</p>
+                        </div>
+                        <span className="w-2 h-2 mt-1.5 rounded-full bg-[#008886] shadow-[0_0_16px_rgba(0,136,134,0.7)]"></span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
+  Navbar: () => (
+    <div className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-4 flex items-center justify-between shadow-sm">
+      <div className="flex items-center gap-8">
+        <div className="flex items-center gap-2">
+          <img src="img/logo_2.png" alt="MaxProcess" className="h-8 w-auto" />
+          <span className="font-bold text-sm tracking-tight hidden sm:block">MaxProcess</span>
+        </div>
+        <nav className="hidden md:flex gap-6 text-sm font-medium text-slate-500">
+          <a href="#" className="text-slate-900 dark:text-slate-100">Soluções</a>
+          <a href="#" className="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Produtos</a>
+        </nav>
+      </div>
+      <div className="flex items-center gap-3">
+        <button className="px-4 py-1.5 bg-slate-900 text-slate-50 dark:bg-slate-50 dark:text-slate-900 text-xs font-bold rounded-md">Login</button>
+      </div>
+    </div>
+  ),
+  Sidebar: () => (
+    <div className="w-64 h-[500px] flex flex-col border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 rounded-lg shadow-sm">
+      <div className="p-6 border-b border-slate-100 dark:border-slate-900">
+        <div className="flex items-center gap-2">
+          <img src="img/logo_2.png" alt="MaxProcess" className="h-6 w-auto" />
+          <span className="font-bold text-sm tracking-tight">MaxProcess</span>
+        </div>
+      </div>
+      <div className="flex-1 py-6 px-4 space-y-1">
+        {['Dashboard', 'Projetos', 'Relatórios', 'Equipe'].map((item, i) => (
+          <button key={item} className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-all ${i === 0 ? 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50 dark:hover:bg-slate-900'}`}>
+            <div className="w-4 h-4 rounded bg-current opacity-20"></div>
+            {item}
+          </button>
+        ))}
+      </div>
+      <div className="p-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+            <img src="https://i.pravatar.cc/100?u=carlos" alt="User" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-bold truncate">Carlos Abreu</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  ),
+  Footer: () => (
+    <div className="w-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+      <div className="p-12 md:p-16 grid grid-cols-2 md:grid-cols-4 gap-12 border-b border-slate-100 dark:border-slate-900">
+        <div className="col-span-2 space-y-4">
+          <div className="flex items-center gap-2">
+            <img src="img/logo_2.png" alt="MaxProcess" className="h-10 w-auto" />
+           
+          </div>
+          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs">
+            Transformando processos através de tecnologia inteligente e design eficiente.
+          </p>
+        </div>
+        {[
+          { title: 'Soluções', links: ['Automacão', 'Consultoria'] },
+          { title: 'Institucional', links: ['Sobre Nós', 'Carreiras'] }
+        ].map(group => (
+          <div key={group.title} className="space-y-4">
+            <h4 className="text-xs font-bold uppercase tracking-widest">{group.title}</h4>
+            <ul className="space-y-2">
+              {group.links.map(link => (
+                <li key={link}><a href="#" className="text-sm text-slate-500 hover:text-primary-600 transition-colors">{link}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="px-12 py-8 flex justify-between items-center text-xs text-slate-400">
+        <p>© 2026 MaxProcess. Todos os direitos reservados.</p>
+        <div className="flex gap-4">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos</a>
+        </div>
+      </div>
+    </div>
+  ),
+  NavigationMenu: () => (
+    <div className="w-full max-w-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 flex items-center gap-1 shadow-sm">
+      {['Produtos', 'Soluções', 'Empresa'].map((item) => (
+        <div key={item} className="relative group">
+          <button className="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-md transition-all flex items-center gap-1">
+            {item}
+            <svg className="w-3 h-3 opacity-50 group-hover:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 p-2">
+            {[1, 2, 3].map(i => (
+              <a key={i} href="#" className="block p-3 rounded-md hover:bg-slate-50 dark:hover:bg-slate-900">
+                <h5 className="text-sm font-bold">Opção {i}</h5>
+                <p className="text-xs text-slate-500">Descrição curta da funcionalidade.</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+  AuroraBackground: () => (
+    <div className="w-full h-64 rounded-xl aurora-bg flex items-center justify-center overflow-hidden shadow-2xl relative">
+      <div className="absolute inset-0 bg-white/10 dark:bg-black/10 backdrop-blur-[100px]"></div>
+      <h2 className="text-4xl font-black text-white relative z-10 tracking-tighter drop-shadow-2xl">AURORA</h2>
+    </div>
+  ),
+  Carousel: () => {
+    const [[page, direction], setPage] = React.useState([0, 0]);
+    const slides = [
+      { t: "Inovação", d: "Transformando ideias em realidade digital.", c: "bg-primary-600" },
+      { t: "Eficiência", d: "Otimizando processos para resultados máximos.", c: "bg-emerald-600" },
+      { t: "Design", d: "Interfaces intuitivas e experiências memoráveis.", c: "bg-violet-600" }
+    ];
+
+    const paginate = (newDirection) => {
+      setPage([page + newDirection, newDirection]);
+    };
+
+    const index = ((page % slides.length) + slides.length) % slides.length;
+
+    const variants = {
+      enter: (direction) => ({
+        x: direction > 0 ? 300 : -300,
+        opacity: 0
+      }),
+      center: {
+        zIndex: 1,
+        x: 0,
+        opacity: 1
+      },
+      exit: (direction) => ({
+        zIndex: 0,
+        x: direction < 0 ? 300 : -300,
+        opacity: 0
+      })
+    };
+
+    return (
+      <div className="w-full max-w-lg aspect-video relative overflow-hidden rounded-2xl shadow-2xl bg-slate-100 dark:bg-slate-900">
+        <AnimatePresence initial={false} custom={direction}>
+          <motion.div
+            key={page}
+            custom={direction}
+            variants={variants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{
+              x: { type: "spring", stiffness: 300, damping: 30 },
+              opacity: { duration: 0.2 }
+            }}
+            className={`absolute inset-0 flex flex-col items-center justify-center text-center p-12 text-white ${slides[index].c}`}
+          >
+            <h3 className="text-4xl font-black mb-4 tracking-tight">{slides[index].t}</h3>
+            <p className="text-lg opacity-90 max-w-xs">{slides[index].d}</p>
+          </motion.div>
+        </AnimatePresence>
+
+        <button 
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/40 transition-colors z-10"
+          onClick={() => paginate(-1)}
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button 
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/40 transition-colors z-10"
+          onClick={() => paginate(1)}
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10">
+          {slides.map((_, i) => (
+            <div 
+              key={i} 
+              className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-8 bg-white' : 'w-2 bg-white/40'}`}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  },
+  ModernHero: () => {
+    const ref = React.useRef(null);
+    const motionObj = window.Motion || window.framerMotion;
+    const isInView = motionObj ? motionObj.useInView(ref, { margin: "-20% 0px -20% 0px" }) : false;
+
+    const containerVariants = {
+      light: { backgroundColor: "#ffffff", color: "#0f172a" },
+      dark: { backgroundColor: "#0f172a", color: "#f8fafc" }
+    };
+
+    return (
+      <motion.section
+        ref={ref}
+        initial="light"
+        animate={isInView ? "dark" : "light"}
+        variants={containerVariants}
+        transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+        className="w-full min-h-[700px] relative overflow-hidden flex flex-col items-center justify-center px-6 py-20 rounded-2xl border border-slate-200 dark:border-slate-800"
+      >
+        <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
+          <motion.div 
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="space-y-8"
+          >
+            <div className="space-y-4">
+              <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary-500">Futuristic</span>
+              <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9]">
+                NEW DIGITAL <br />
+                <span className="relative inline-block mt-2">
+                  UNIVERSE
+                  <svg className="absolute -bottom-2 left-0 w-full h-2 text-primary-500/30" viewBox="0 0 100 10" preserveAspectRatio="none">
+                    <path d="M0 5 Q 25 0, 50 5 T 100 5" fill="none" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                </span>
+              </h1>
+            </div>
+            
+            <p className="text-lg opacity-60 max-w-md leading-relaxed">
+              Entre na nova fronteira da tecnologia imersiva. Onde as fronteiras entre a realidade e a inovação digital desaparecem.
+            </p>
+
+            <div className="flex flex-wrap gap-4 pt-4">
+              <button className="px-8 py-4 bg-primary-600 text-white font-bold rounded-full hover:scale-105 transition-transform shadow-lg shadow-primary-500/20">
+                Começar Agora
+              </button>
+              <button className="px-8 py-4 border border-current font-bold rounded-full hover:bg-bg-white hover:text-bg-slate-200 hover:scale-105 transition-transform shadow-lg shadow-primary-500/20">
+                Contate-nos
+              </button>
+            </div>
+
+            <div className="flex items-center gap-6 pt-8 border-t border-current/10">
+              <div className="flex -space-x-3">
+                {[1,2,3,4].map(i => (
+                  <img key={i} src={`https://i.pravatar.cc/100?u=${i+10}`} className="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" />
+                ))}
+                <div className="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-[10px] font-bold text-white border-2 border-white dark:border-slate-900">20+</div>
+              </div>
+              <div className="text-xs">
+                <p className="font-bold">Confiado por Clientes</p>
+                <p className="opacity-50">Adoção global</p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: false }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="relative"
+            style={{ perspective: 1000 }}
+          >
+            <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl shadow-black/50 aspect-[4/5] lg:aspect-[3/4] max-w-md mx-auto">
+              <img 
+                src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=2070&auto=format&fit=crop" 
+                alt="Futuristic Experience" 
+                className={`w-full h-full object-cover transition-all duration-1000 ${isInView ? 'grayscale-0' : 'grayscale'}`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+              
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="absolute bottom-8 left-8 right-8 p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10"
+              >
+                <div className="flex justify-between items-end">
+                  <div className="text-white">
+                    <p className="text-4xl font-black">47.2%</p>
+                    <p className="text-[10px] uppercase tracking-widest opacity-60">Reality Index</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="w-12 h-1 bg-white/20 rounded-full mb-2 overflow-hidden">
+                      <motion.div 
+                        initial={{ width: 0 }}
+                        whileInView={{ width: "47.2%" }}
+                        transition={{ duration: 1, delay: 1 }}
+                        className="h-full bg-primary-500"
+                      />
+                    </div>
+                    <p className="text-[10px] text-white/40">Sync em tempo real</p>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+            
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary-500/20 rounded-full blur-3xl animate-pulse"></div>
+            <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-violet-500/20 rounded-full blur-3xl animate-pulse delay-700"></div>
+          </motion.div>
+        </div>
+
+        <div className="absolute bottom-0 left-0 w-full h-16 bg-black/5 dark:bg-white/5 backdrop-blur-sm flex items-center justify-center gap-12 px-8 overflow-hidden">
+          {[1,2,3,4,5].map(i => (
+            <div key={i} className="flex items-center gap-2 opacity-20 grayscale brightness-200 shrink-0">
+              <div className="w-5 h-5 rounded-full border-2 border-current"></div>
+              <span className="text-[10px] font-black tracking-widest uppercase">Logoipsum</span>
+            </div>
+          ))}
+        </div>
+      </motion.section>
+    );
+  },
+  Accordion: () => (
+    <div className="w-full max-w-md border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+      {[1, 2, 3].map((i) => (
+        <div key={i} className="border-b border-slate-100 dark:border-slate-800 last:border-none group">
+          <button className="w-full flex items-center justify-between p-4 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors text-slate-900 dark:text-slate-100">
+            Item de Acordeão {i}
+            <svg className="w-4 h-4 opacity-50 group-hover:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div className="px-4 pb-4 text-xs text-slate-500 dark:text-slate-400 hidden group-focus-within:block">
+            Conteúdo detalhado para o item {i} do acordeão seguindo o padrão Shadcn.
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+  Badge: () => (
+    <div className="flex flex-wrap gap-2">
+      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">Default</span>
+      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-600 text-white border border-transparent">Brand</span>
+      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Success</span>
+      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800">Error</span>
+    </div>
+  ),
+  Avatar: () => (
+    <div className="flex -space-x-2">
+      <img src="https://i.pravatar.cc/100?u=1" className="w-10 h-10 rounded-full border-2 border-white dark:border-slate-950" />
+      <img src="https://i.pravatar.cc/100?u=2" className="w-10 h-10 rounded-full border-2 border-white dark:border-slate-950" />
+      <img src="https://i.pravatar.cc/100?u=3" className="w-10 h-10 rounded-full border-2 border-white dark:border-slate-950" />
+      <div className="w-10 h-10 rounded-full border-2 border-white dark:border-slate-950 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-500">+5</div>
+    </div>
+  ),
+  Switch: () => {
+    const [on, setOn] = React.useState(false);
+    return (
+      <button onClick={()=>setOn(!on)} className={`w-11 h-6 rounded-full transition-colors relative ${on ? 'bg-primary-600' : 'bg-slate-200 dark:bg-slate-800'}`}>
+        <div className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform ${on ? 'translate-x-5' : 'translate-x-0'}`}></div>
+      </button>
+    );
+  },
+  Alert: () => (
+    <div className="w-full max-w-md p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex gap-3 shadow-sm">
+      <svg className="w-5 h-5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <div>
+        <h5 className="text-sm font-bold text-slate-900 dark:text-slate-100">Atualização disponível</h5>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Uma nova versão do sistema está pronta para ser instalada.</p>
+      </div>
+    </div>
+  ),
+  Tabs: () => (
+    <div className="w-full max-w-md p-1 bg-slate-100 dark:bg-slate-900 rounded-lg flex gap-1">
+      <button className="flex-1 py-1.5 text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded shadow-sm">Conta</button>
+      <button className="flex-1 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-900 transition-colors">Senha</button>
+      <button className="flex-1 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-900 transition-colors">Notificações</button>
+    </div>
+  ),
+  Progress: () => (
+    <div className="w-full max-w-sm space-y-2">
+      <div className="flex justify-between text-[10px] font-bold uppercase tracking-widest text-slate-400">
+        <span>Progresso</span>
+        <span>65%</span>
+      </div>
+      <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div className="h-full bg-primary-600 rounded-full transition-all" style={{ width: '65%' }}></div>
+      </div>
+    </div>
+  ),
+  Select: () => (
+    <div className="w-full max-w-sm relative">
+      <select className="w-full px-3 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-sm appearance-none outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+        <option>Selecione um tema</option>
+        <option>Claro</option>
+        <option>Escuro</option>
+        <option>Sistema</option>
+      </select>
+      <svg className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" /></svg>
+    </div>
+  ),
+  Textarea: () => (
+    <div className="w-full max-w-sm space-y-2">
+      <label className="text-xs font-medium text-slate-500 uppercase tracking-wider">Bio</label>
+      <textarea className="w-full px-3 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-sm min-h-[100px] outline-none focus:ring-2 focus:ring-primary-500 transition-all" placeholder="Conte um pouco sobre você..."></textarea>
+    </div>
+  ),
+  Checkbox: () => (
+    <div className="flex items-center gap-3">
+      <div className="relative w-4 h-4 border border-slate-300 dark:border-slate-700 rounded flex items-center justify-center group cursor-pointer">
+        <div className="w-2 h-2 bg-primary-600 rounded-sm opacity-0 group-hover:opacity-10 transition-opacity"></div>
+        <input type="checkbox" className="absolute inset-0 opacity-0 cursor-pointer peer" />
+        <svg className="w-3 h-3 text-white absolute opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>
+        <div className="absolute inset-0 bg-primary-600 rounded opacity-0 peer-checked:opacity-100 transition-opacity -z-10"></div>
+      </div>
+      <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Aceito os termos e condições</span>
+    </div>
+  ),
+  Radio: () => (
+    <div className="space-y-3">
+      {[1, 2].map(i => (
+        <label key={i} className="flex items-center gap-3 cursor-pointer group">
+          <div className="relative w-4 h-4 border border-slate-300 dark:border-slate-700 rounded-full flex items-center justify-center">
+            <input type="radio" name="r" className="absolute inset-0 opacity-0 cursor-pointer peer" defaultChecked={i === 1} />
+            <div className="w-2 h-2 bg-primary-600 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+          </div>
+          <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Opção {i}</span>
+        </label>
+      ))}
+    </div>
+  ),
+  Modal: () => (
+    <div className="w-full max-w-sm p-6 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg shadow-2xl space-y-4">
+      <div className="space-y-1">
+        <h3 className="text-lg font-bold">Confirmar ação</h3>
+        <p className="text-sm text-slate-500">Tem certeza que deseja excluir este projeto? Esta ação não pode ser desfeita.</p>
+      </div>
+      <div className="flex justify-end gap-3 pt-2">
+        <button className="px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-md text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-900 transition-all">Cancelar</button>
+        <button className="px-4 py-2 bg-rose-600 text-white rounded-md text-xs font-bold hover:bg-rose-700 transition-all shadow-sm shadow-rose-500/20">Excluir</button>
+      </div>
+    </div>
+  ),
+  Tooltip: () => (
+    <div className="relative group inline-block">
+      <button className="px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-md text-sm font-medium">Hover me</button>
+      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-slate-950 text-slate-50 text-[10px] font-bold rounded shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap z-50">
+        Dica informativa aqui
+        <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-950"></div>
+      </div>
+    </div>
+  ),
+  Table: () => (
+    <div className="w-full overflow-hidden border border-slate-200 dark:border-slate-800 rounded-lg">
+      <table className="w-full text-left border-collapse text-sm">
+        <thead className="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+          <tr>
+            <th className="px-4 py-3 font-bold text-slate-500">Projeto</th>
+            <th className="px-4 py-3 font-bold text-slate-500">Status</th>
+            <th className="px-4 py-3 font-bold text-slate-500 text-right">Data</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          {[
+            { n: 'Landing Page', s: 'Ativo', d: '12 Mar 2026' },
+            { n: 'Dashboard', s: 'Em pausa', d: '10 Mar 2026' }
+          ].map(r => (
+            <tr key={r.n} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/20 transition-colors">
+              <td className="px-4 py-3 font-medium">{r.n}</td>
+              <td className="px-4 py-3"><span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 rounded-full text-[10px] font-bold">{r.s}</span></td>
+              <td className="px-4 py-3 text-right text-slate-500">{r.d}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ),
+  Pagination: () => (
+    <div className="flex items-center gap-1">
+      <button className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" /></svg></button>
+      {[1, 2, 3].map(n => (
+        <button key={n} className={`w-8 h-8 flex items-center justify-center rounded-md text-xs font-bold transition-all ${n === 1 ? 'bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700' : 'text-slate-500 hover:text-slate-900'}`}>{n}</button>
+      ))}
+      <button className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+    </div>
+  ),
+  Breadcrumb: () => (
+    <nav className="flex items-center gap-2 text-xs font-medium text-slate-500">
+      <a href="#" className="hover:text-slate-900 transition-colors">Início</a>
+      <svg className="w-3 h-3 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      <a href="#" className="hover:text-slate-900 transition-colors">Componentes</a>
+      <svg className="w-3 h-3 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      <span className="text-slate-900 dark:text-slate-100">Breadcrumb</span>
+    </nav>
+  ),
+  Skeleton: () => (
+    <div className="w-full max-w-sm space-y-4 animate-pulse">
+      <div className="flex items-center gap-4">
+        <div className="w-12 h-12 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+        <div className="space-y-2 flex-1">
+          <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/3"></div>
+          <div className="h-2 bg-slate-200 dark:bg-slate-800 rounded w-1/2"></div>
+        </div>
+      </div>
+      <div className="h-24 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
+    </div>
+  ),
+  Toast: () => (
+    <div className="w-full max-w-xs p-4 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xl flex items-center gap-3 animate-in slide-in-from-right duration-500">
+      <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>
+      </div>
+      <div className="flex-1">
+        <p className="text-xs font-bold">Sucesso!</p>
+        <p className="text-[10px] text-slate-500">As alterações foram salvas.</p>
+      </div>
+      <button className="text-slate-300 hover:text-slate-500"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+  ),
+  Loader: () => (
+    <div className="flex flex-col items-center gap-3">
+      <div className="w-8 h-8 border-2 border-slate-200 dark:border-slate-800 border-t-primary-600 rounded-full animate-spin"></div>
+      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Carregando...</span>
+    </div>
+  ),
+  FeatureCard: () => (
+    <div className="max-w-xs p-6 card-preview group hover:border-primary-500/50 transition-all">
+      <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-center mb-4 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+      </div>
+      <h4 className="text-base font-bold mb-2">Performance Extrema</h4>
+      <p className="text-xs text-slate-500 leading-relaxed">Componentes otimizados para garantir a melhor velocidade de carregamento.</p>
+    </div>
+  ),
+  PricingCard: () => (
+    <div className="max-w-xs p-8 card-preview border-2 border-primary-600 relative overflow-hidden">
+      <div className="absolute top-0 right-0 bg-primary-600 text-white text-[8px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-widest">Popular</div>
+      <div className="space-y-6 text-center">
+        <div className="space-y-1">
+          <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest">Pro</h4>
+          <div className="flex items-baseline justify-center gap-1">
+            <span className="text-4xl font-black">$49</span>
+            <span className="text-slate-400 text-xs">/mês</span>
+          </div>
+        </div>
+        <button className="w-full py-2 bg-slate-900 dark:bg-slate-50 text-slate-50 dark:text-slate-900 rounded-md text-xs font-bold shadow-lg shadow-black/10">Assinar agora</button>
+      </div>
+    </div>
+  ),
+  Stats: () => (
+    <div className="grid grid-cols-2 gap-6 p-6 card-preview w-full max-w-sm">
+      <div className="space-y-1">
+        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Usuários</p>
+        <p className="text-2xl font-black">12.5k</p>
+        <p className="text-[10px] text-emerald-500 font-bold">+14%</p>
+      </div>
+      <div className="space-y-1">
+        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sessões</p>
+        <p className="text-2xl font-black">4m 32s</p>
+        <p className="text-[10px] text-rose-500 font-bold">-2%</p>
+      </div>
+    </div>
+  ),
+  Timeline: () => (
+    <div className="space-y-6 relative before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
+      {[1, 2].map(i => (
+        <div key={i} className="relative pl-8">
+          <div className="absolute left-0 top-1 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-950 bg-primary-600 shadow-sm"></div>
+          <div className="space-y-1">
+            <h4 className="text-xs font-bold">Etapa {i} Concluída</h4>
+            <p className="text-[10px] text-slate-500">Há 2 horas • Por Carlos</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+  Chip: () => (
+    <div className="flex flex-wrap gap-2">
+      {['React', 'Tailwind', 'UI/UX'].map(tag => (
+        <span key={tag} className="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold rounded-md border border-slate-200 dark:border-slate-700">
+          {tag}
+          <button className="hover:text-rose-500 transition-colors"><svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" /></svg></button>
+        </span>
+      ))}
+    </div>
+  ),
+  Divider: () => (
+    <div className="w-full max-w-sm space-y-6">
+      <div className="h-px bg-slate-200 dark:bg-slate-800 w-full"></div>
+      <div className="relative flex justify-center">
+        <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200 dark:border-slate-800"></div></div>
+        <span className="relative bg-white dark:bg-slate-950 px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Ou continue com</span>
+      </div>
+    </div>
+  ),
+  Gallery: () => (
+    <div className="grid grid-cols-2 gap-2 w-full max-w-sm">
+      {[1, 2, 3, 4].map(i => (
+        <div key={i} className="aspect-square rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <img src={`https://picsum.photos/seed/${i + 20}/300/300`} className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" />
+        </div>
+      ))}
+    </div>
+  ),
+  LoginForm: () => (
+    <div className="w-full max-w-sm p-8 card-preview space-y-6">
+      <div className="text-center space-y-2">
+        <h3 className="text-2xl font-bold tracking-tight">Login</h3>
+        <p className="text-sm text-slate-500">Insira suas credenciais abaixo.</p>
+      </div>
+      <div className="space-y-4">
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-slate-500 uppercase tracking-wider">Email</label>
+          <input className="w-full px-3 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-sm outline-none focus:ring-2 focus:ring-primary-500 transition-all" placeholder="m@example.com" />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-medium text-slate-500 uppercase tracking-wider">Senha</label>
+            <a href="#" className="text-xs text-primary-600 hover:underline">Esqueceu?</a>
+          </div>
+          <input type="password" className="w-full px-3 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-sm outline-none focus:ring-2 focus:ring-primary-500 transition-all" />
+        </div>
+        <button className="w-full py-2 bg-slate-900 dark:bg-slate-50 text-slate-50 dark:text-slate-900 rounded-md text-sm font-bold">Entrar</button>
+      </div>
+    </div>
+  ),
+  SearchBar: () => (
+    <div className="w-full max-w-md relative group">
+      <svg className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+      <input className="w-full pl-10 pr-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-sm outline-none focus:ring-2 focus:ring-primary-500 transition-all" placeholder="Buscar no sistema..." />
+      <div className="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1 items-center">
+        <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-[8px] font-bold text-slate-400">⌘</kbd>
+        <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-[8px] font-bold text-slate-400">K</kbd>
+      </div>
+    </div>
+  ),
+  Stepper: () => (
+    <div className="flex items-center w-full max-w-md">
+      {[1, 2, 3].map((s, i) => (
+        <React.Fragment key={s}>
+          <div className="flex flex-col items-center gap-2">
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${i === 0 ? 'bg-primary-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>
+              {i === 0 ? <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg> : s}
+            </div>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Passo {s}</span>
+          </div>
+          {i < 2 && <div className={`flex-1 h-px mx-4 -mt-6 ${i === 0 ? 'bg-primary-600' : 'bg-slate-200 dark:bg-slate-800'}`}></div>}
+        </React.Fragment>
+      ))}
+    </div>
+  ),
+  Calendar: () => (
+    <div className="w-full max-w-[280px] p-4 card-preview space-y-4">
+      <div className="flex items-center justify-between text-sm font-bold">
+        <span>Março 2026</span>
+        <div className="flex gap-1">
+          <button className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" /></svg></button>
+          <button className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+      </div>
+      <div className="grid grid-cols-7 gap-1 text-center">
+        {['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((d, i) => <div key={`${d}-${i}`} className="text-[10px] font-bold text-slate-400 py-1">{d}</div>)}
+        {Array.from({ length: 31 }).map((_, i) => (
+          <div key={i} className={`aspect-square flex items-center justify-center text-[10px] font-bold rounded-md cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 ${i + 1 === 15 ? 'bg-primary-600 text-white hover:bg-primary-700' : 'text-slate-700 dark:text-slate-300'}`}>
+            {i + 1}
+          </div>
+        ))}
+      </div>
+    </div>
+  ),
+  FileUpload: () => (
+    <div className="w-full max-w-sm p-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex flex-col items-center justify-center space-y-2 text-center group hover:border-primary-500/50 transition-colors cursor-pointer">
+      <svg className="w-8 h-8 text-slate-300 group-hover:text-primary-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+      <div className="space-y-1">
+        <p className="text-sm font-bold">Arraste seus arquivos</p>
+        <p className="text-[10px] text-slate-400 uppercase font-bold tracking-widest">ou clique para selecionar</p>
+      </div>
+    </div>
+  ),
+  KPI: () => (
+    <div className="p-4 card-preview w-full max-w-[160px] border-l-4 border-l-primary-600">
+      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Conversão</p>
+      <div className="flex items-baseline gap-2 mt-1">
+        <span className="text-2xl font-black">3.48%</span>
+        <span className="text-[10px] font-bold text-emerald-500">+12%</span>
+      </div>
+    </div>
+  ),
+  EmptyState: () => (
+    <div className="flex flex-col items-center justify-center p-12 text-center space-y-4">
+      <div className="w-16 h-16 bg-slate-100 dark:bg-slate-900 rounded-full flex items-center justify-center text-slate-300">
+        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg>
+      </div>
+      <div className="space-y-1">
+        <h4 className="text-sm font-bold">Nenhum dado encontrado</h4>
+        <p className="text-xs text-slate-500">Comece criando um novo registro no sistema.</p>
+      </div>
+      <button className="px-4 py-2 bg-primary-600 text-white rounded-md text-xs font-bold">Criar Registro</button>
+    </div>
+  ),
+  CodeBlock: () => (
+    <div className="w-full max-w-md code-block">
+      <div className="flex items-center justify-between px-4 py-2 bg-white/5 border-b border-white/10">
+        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">math.ts</span>
+        <div className="flex gap-1.5">
+          <div className="w-2 h-2 rounded-full bg-slate-800"></div>
+          <div className="w-2 h-2 rounded-full bg-slate-800"></div>
+          <div className="w-2 h-2 rounded-full bg-slate-800"></div>
+        </div>
+      </div>
+      <div className="p-4">
+        <pre className="text-[10px] leading-relaxed">
+          <code className="text-primary-400">const</code> <code className="text-emerald-400">add</code> = (a, b) =&gt; a + b;{'\n'}
+          <code className="text-slate-500">// Exemplo de uso</code>{'\n'}
+          <code className="text-emerald-400">console</code>.log(add(5, 10));
+        </pre>
+      </div>
+    </div>
+  ),
+  ErrorState: () => (
+    <div className="flex flex-col items-center justify-center p-12 text-center space-y-4 bg-rose-50/50 dark:bg-rose-900/10 rounded-lg border border-rose-100 dark:border-rose-900/30">
+      <div className="w-12 h-12 bg-rose-100 dark:bg-rose-900 flex items-center justify-center rounded-full text-rose-600">
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+      </div>
+      <div className="space-y-1">
+        <h4 className="text-sm font-bold text-rose-900 dark:text-rose-100">Erro de Conexão</h4>
+        <p className="text-xs text-rose-700 dark:text-rose-400">Não foi possível sincronizar seus dados agora.</p>
+      </div>
+      <button className="px-4 py-2 bg-rose-600 text-white rounded-md text-xs font-bold">Tentar Novamente</button>
+    </div>
+  ),
+  VideoEmbed: () => (
+    <div className="w-full max-w-md aspect-video rounded-lg overflow-hidden bg-slate-900 relative group cursor-pointer border border-slate-200 dark:border-slate-800">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=450&fit=crop" className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 group-hover:scale-110 transition-transform">
+          <svg className="w-6 h-6 fill-current translate-x-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+        </div>
+      </div>
+    </div>
+  ),
+  Container: () => (
+    <div className="w-full max-w-md p-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex items-center justify-center bg-slate-50/50 dark:bg-slate-900/50">
+      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.3em]">Container</span>
+    </div>
+  ),
+  Grid: () => (
+    <div className="grid grid-cols-3 gap-2 w-full max-w-sm">
+      {[1, 2, 3, 4, 5, 6].map(i => (
+        <div key={i} className="aspect-video bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-center text-[10px] font-bold text-slate-400">{i}</div>
+      ))}
+    </div>
+  ),
+  Flex: () => (
+    <div className="w-full max-w-sm flex items-center justify-between p-4 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-800">
+      <div className="flex gap-2">
+        <div className="w-6 h-6 bg-primary-600 rounded"></div>
+        <div className="w-6 h-6 bg-primary-400 rounded"></div>
+      </div>
+      <div className="w-20 h-6 bg-slate-200 dark:bg-slate-700 rounded"></div>
+    </div>
+  ),
+  Section: () => (
+    <div className="w-full max-w-md space-y-2">
+      <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/4"></div>
+      <div className="p-6 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-950 space-y-3">
+        <div className="h-20 bg-slate-50 dark:bg-slate-900 rounded"></div>
+        <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded w-3/4"></div>
+      </div>
+    </div>
+  )
+};
+
+const AngularExamples = {
+  Button: `// button.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-button',
+  standalone: true,
+  template: \`
+    <div class="flex flex-wrap gap-4">
+      <button class="px-4 py-2 bg-slate-900 text-slate-50 dark:bg-slate-50 dark:text-slate-900 rounded-md text-sm font-medium hover:opacity-90 transition-all">Primary</button>
+      <button class="px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-md text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Outline</button>
+      <button class="px-4 py-2 text-slate-900 dark:text-slate-100 text-sm font-medium hover:underline underline-offset-4">Ghost</button>
+      <button class="px-4 py-2 bg-primary-600 text-white rounded-md text-sm font-medium hover:opacity-90 transition-all">Brand</button>
+    </div>
+  \`
+})
+export class ButtonComponent {}`,
+  Input: `// input.component.ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-input',
+  standalone: true,
+  imports: [FormsModule],
+  template: \`
+    <div class="w-full max-w-sm space-y-2">
+      <label class="text-xs font-medium text-slate-500 uppercase tracking-wider">Email</label>
+      <input type="email" [(ngModel)]="email" class="w-full px-3 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-sm focus:ring-2 focus:ring-primary-500 outline-none transition-all" placeholder="m@example.com" />
+    </div>
+  \`
+})
+export class InputComponent {
+  email = '';
+}`,
+  Card: `// card.component.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-card',
+  standalone: true,
+  imports: [CommonModule],
+  template: \`
+    <div class="max-w-sm card-preview p-6 space-y-4">
+      <div class="space-y-1">
+        <h3 class="text-xl font-bold tracking-tight">Notificações</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Configure como você recebe alertas.</p>
+      </div>
+      <div class="h-px bg-slate-100 dark:bg-slate-800"></div>
+      <div class="space-y-4">
+        <div *ngFor="let item of notifications" class="flex items-start gap-4">
+          <div class="w-4 h-4 mt-1 border border-slate-300 dark:border-slate-700 rounded-full flex items-center justify-center">
+            <div class="w-2 h-2 bg-primary-600 rounded-full opacity-0 hover:opacity-100 transition-opacity"></div>
+          </div>
+          <div>
+            <p class="text-sm font-medium leading-none">{{item.t}}</p>
+            <p class="text-xs text-slate-500">{{item.d}}</p>
+          </div>
+        </div>
+      </div>
+      <button class="w-full py-2 bg-slate-900 dark:bg-slate-50 text-slate-50 dark:text-slate-900 rounded-md text-sm font-medium">Salvar</button>
+    </div>
+  \`
+})
+export class CardComponent {
+  notifications = [
+    { t: 'Tudo', d: 'Emails, push e SMS.' },
+    { t: 'Apenas Email', d: 'Nenhuma notificação push.' }
+  ];
+}`,
+  Badge: `// badge.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-badge',
+  standalone: true,
+  template: \`
+    <div class="flex flex-wrap gap-2">
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">Default</span>
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-600 text-white border border-transparent">Brand</span>
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Success</span>
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800">Error</span>
+    </div>
+  \`
+})
+export class BadgeComponent {}`,
+  Avatar: `// avatar.component.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-avatar',
+  standalone: true,
+  imports: [CommonModule],
+  template: \`
+    <div class="flex -space-x-2">
+      <img *ngFor="let id of [1,2,3]" [src]="'https://i.pravatar.cc/100?u=' + id" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-950" />
+      <div class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-950 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-500">+5</div>
+    </div>
+  \`
+})
+export class AvatarComponent {}`,
+  Switch: `// switch.component.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-switch',
+  standalone: true,
+  imports: [CommonModule],
+  template: \`
+    <button (click)="on = !on" [class.bg-primary-600]="on" [class.bg-slate-200]="!on" class="w-11 h-6 rounded-full transition-colors relative dark:bg-slate-800">
+      <div [class.translate-x-5]="on" [class.translate-x-0]="!on" class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform"></div>
+    </button>
+  \`
+})
+export class SwitchComponent {
+  on = false;
+}`,
+  Carousel: `// carousel.component.ts
+import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { trigger, transition, style, animate } from '@angular/animations';
+
+@Component({
+  selector: 'app-carousel',
+  standalone: true,
+  imports: [CommonModule],
+  animations: [
+    trigger('slideAnimation', [
+      transition(':increment', [
+        style({ transform: 'translateX(100%)', opacity: 0 }),
+        animate('300ms ease-out', style({ transform: 'translateX(0)', opacity: 1 }))
+      ]),
+      transition(':decrement', [
+        style({ transform: 'translateX(-100%)', opacity: 0 }),
+        animate('300ms ease-out', style({ transform: 'translateX(0)', opacity: 1 }))
+      ])
+    ])
+  ],
+  template: \`
+    <div class="w-full max-w-lg aspect-video relative overflow-hidden rounded-2xl shadow-2xl bg-slate-100 dark:bg-slate-900">
+      <div [@slideAnimation]="index()" class="absolute inset-0 flex flex-col items-center justify-center text-center p-12 text-white" [ngClass]="slides[index()].c">
+        <h3 class="text-4xl font-black mb-4 tracking-tight">{{slides[index()].t}}</h3>
+        <p class="text-lg opacity-90 max-w-xs">{{slides[index()].d}}</p>
+      </div>
+      
+      <button (click)="prev()" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/40 z-10">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <button (click)="next()" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/40 z-10">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  \`
+})
+export class CarouselComponent {
+  slides = [
+    { t: "Inovação", d: "Transformando ideias em realidade digital.", c: "bg-primary-600" },
+    { t: "Eficiência", d: "Otimizando processos para resultados máximos.", c: "bg-emerald-600" },
+    { t: "Design", d: "Interfaces intuitivas e experiências memoráveis.", c: "bg-violet-600" }
+  ];
+  index = signal(0);
+  next() { this.index.update(i => (i + 1) % this.slides.length); }
+  prev() { this.index.update(i => (i - 1 + this.slides.length) % this.slides.length); }
+}`,
+  ModernHero: `// modern-hero.component.ts
+import { Component, signal, afterRender } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-modern-hero',
+  standalone: true,
+  imports: [CommonModule],
+  template: \`
+    <section 
+      [class.bg-white]="!isDark()" 
+      [class.text-slate-900]="!isDark()"
+      [class.bg-slate-950]="isDark()" 
+      [class.text-slate-50]="isDark()"
+      class="w-full min-h-[700px] relative overflow-hidden flex flex-col items-center justify-center px-6 py-20 rounded-2xl border border-slate-200 dark:border-slate-800 transition-colors duration-700 ease-in-out"
+    >
+      <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
+        <div class="space-y-8">
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.3em] text-primary-500">Futuristic</span>
+            <h1 class="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9]">
+              NEW DIGITAL <br />
+              <span class="relative inline-block mt-2">
+                UNIVERSE
+              </span>
+            </h1>
+          </div>
+          <p class="text-lg opacity-60 max-w-md">Nova fronteira da tecnologia imersiva.</p>
+          <div class="flex gap-4">
+            <button class="px-8 py-4 bg-primary-600 text-white font-bold rounded-full">Começar Agora</button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl aspect-[3/4] max-w-md mx-auto">
+            <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=2070" class="w-full h-full object-cover" [style.filter]="isDark() ? 'grayscale(0)' : 'grayscale(1)'" />
+          </div>
+        </div>
+      </div>
+    </section>
+  \`
+})
+export class ModernHeroComponent {
+  isDark = signal(false);
+  
+  constructor() {
+    afterRender(() => {
+      window.addEventListener('scroll', () => {
+        const rect = document.querySelector('section')?.getBoundingClientRect();
+        if (rect && rect.top < window.innerHeight * 0.5) {
+          this.isDark.set(true);
+        } else {
+          this.isDark.set(false);
+        }
+      });
+    });
+  }
+}`,
+  Alert: `// alert.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-alert',
+  standalone: true,
+  template: \`
+    <div class="w-full max-w-md p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex gap-3 shadow-sm">
+      <svg class="w-5 h-5 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <div>
+        <h5 class="text-sm font-bold text-slate-900 dark:text-slate-100">Atualização disponível</h5>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Uma nova versão do sistema está pronta para ser instalada.</p>
+      </div>
+    </div>
+  \`
+})
+export class AlertComponent {}`,
+  Tabs: `// tabs.component.ts
+import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-tabs',
+  standalone: true,
+  imports: [CommonModule],
+  template: \`
+    <div class="w-full max-w-md p-1 bg-slate-100 dark:bg-slate-900 rounded-lg flex gap-1">
+      <button 
+        *ngFor="let tab of tabs" 
+        (click)="activeTab.set(tab)"
+        [class.bg-white]="activeTab() === tab"
+        [class.dark:bg-slate-800]="activeTab() === tab"
+        [class.text-slate-900]="activeTab() === tab"
+        [class.text-slate-500]="activeTab() !== tab"
+        class="flex-1 py-1.5 text-xs font-bold rounded shadow-sm transition-all"
+      >
+        {{tab}}
+      </button>
+    </div>
+  \`
+})
+export class TabsComponent {
+  tabs = ['Conta', 'Senha', 'Notificações'];
+  activeTab = signal('Conta');
+}`,
+  Progress: `// progress.component.ts
+import { Component, input } from '@angular/core';
+
+@Component({
+  selector: 'app-progress',
+  standalone: true,
+  template: \`
+    <div class="w-full max-w-sm space-y-2">
+      <div class="flex justify-between text-[10px] font-bold uppercase tracking-widest text-slate-400">
+        <span>Progresso</span>
+        <span>{{value}}%</span>
+      </div>
+      <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div class="h-full bg-primary-600 rounded-full transition-all" [style.width.%]="value"></div>
+      </div>
+    </div>
+  \`
+})
+export class ProgressComponent {
+  value = 65;
+}`
+};
+
+const COMPONENTS = [
+  "Overview", "BrandPalette", "BrandTypography", "BrandLogos", "BrandUsage", "Icons", "GettingStarted",
+  "ShinyText", "TiltedCard", "AnimatedList", "MagnetButton", "BlurText", "ElectricBorder", "AuroraBackground", "Carousel", "ModernHero",
+  "Button", "Input", "Card", "Badge", "Avatar", "Switch", "Alert", "Tabs", "Progress", 
+  "Select", "Textarea", "Checkbox", "Radio", "Modal", "Tooltip", "Table", "Pagination", 
+  "Breadcrumb", "Skeleton", "Toast", "Loader", "Hero", "HeroBoltshift", "Navbar", "Sidebar", "Footer", 
+  "NavigationMenu", "Accordion", "FeatureCard", "PricingCard", "Stats", "Timeline", 
+  "Chip", "Divider", "Gallery", "LoginForm", "SearchBar", "Stepper", "Calendar", 
+  "FileUpload", "KPI", "EmptyState", "CodeBlock", "ErrorState", "VideoEmbed", 
+  "Container", "Grid", "Flex", "Section"
+];
+
+function copy(text, label = 'Snippet'){
+  navigator.clipboard.writeText(text);
+  const toast = document.createElement('div');
+  toast.className = 'fixed bottom-4 right-4 bg-slate-900 text-white px-4 py-2 rounded-lg shadow-lg z-50 text-sm font-medium animate-bounce';
+  toast.textContent = `${label} copiado!`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2000);
+}
+
+function Preview({name}){
+  const [view, setView] = React.useState('preview');
+  const [codeType, setCodeType] = React.useState('react');
+  const Example = ComponentExamples[name] || (() => <div>Exemplo não disponível.</div>);
+  
+  const extractReactCode = () => {
+    let source = Example.toString()
+      .replace(/^(\(\) => |function \w*\(\) \{)/, '')
+      .replace(/\}$/, '')
+      .trim();
+
+    // Se for um retorno direto () => ( <JSX /> )
+    if (source.startsWith('(') && source.endsWith(')')) {
+      return `export function ${name}() {\n  return (\n    ${source.slice(1, -1).trim().split('\n').join('\n    ')}\n  );\n}`;
+    }
+    
+    // Se não tiver 'return' explícito (provavelmente apenas JSX direto sem parênteses)
+    if (!source.includes('return')) {
+      return `export function ${name}() {\n  return (\n    ${source.split('\n').join('\n    ')}\n  );\n}`;
+    }
+
+    // Se já tiver lógica e return interno
+    return `export function ${name}() {\n  ${source.split('\n').join('\n  ')}\n}`;
+  };
+
+  const reactCode = extractReactCode();
+
+  const angularCode = AngularExamples[name] || `// ${name.toLowerCase()}.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-${name.toLowerCase()}',
+  standalone: true,
+  template: \`
+    <!-- Implementação Angular para ${name} -->
+    <div class="p-4 bg-slate-100 dark:bg-slate-800 rounded-lg">
+      <p class="text-sm font-medium">Componente ${name} em Angular</p>
+    </div>
+  \`
+})
+export class ${name}Component {}`;
+
+  const currentCode = codeType === 'react' ? reactCode : angularCode;
+
+  return (
+    <div className="space-y-6 w-full animate-in fade-in duration-500">
+      <div className="flex items-center justify-between">
+        <h2 className="text-3xl font-bold tracking-tight">{name}</h2>
+        <div className="flex bg-slate-100 dark:bg-slate-900 p-1 rounded-md gap-1">
+          <button onClick={()=>setView('preview')} className={`px-4 py-1 rounded-md text-xs font-bold transition-all ${view==='preview' ? 'bg-white dark:bg-slate-800 shadow-sm' : 'text-slate-500'}`}>Preview</button>
+          <button onClick={()=>setView('code')} className={`px-4 py-1 rounded-md text-xs font-bold transition-all ${view==='code' ? 'bg-white dark:bg-slate-800 shadow-sm' : 'text-slate-500'}`}>Code</button>
+        </div>
+      </div>
+
+      <div className="card-preview min-h-[400px] flex flex-col">
+        {view === 'code' && (
+          <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800 flex gap-2">
+            <button onClick={()=>setCodeType('react')} className={`px-3 py-1 rounded text-[10px] font-bold transition-all ${codeType==='react' ? 'bg-primary-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>React (JSX)</button>
+            <button onClick={()=>setCodeType('angular')} className={`px-3 py-1 rounded text-[10px] font-bold transition-all ${codeType==='angular' ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>Angular 17+</button>
+          </div>
+        )}
+        
+        <div className="flex-1 p-8 flex items-center justify-center bg-slate-50/50 dark:bg-slate-950/20">
+          {view==='preview' ? <Example /> : (
+            <div className="w-full h-full p-4 code-block overflow-auto max-h-[400px]">
+              <pre className="text-[10px] leading-relaxed"><code>{currentCode}</code></pre>
+            </div>
+          )}
+        </div>
+        <div className="px-4 py-3 border-t border-slate-100 dark:border-slate-800 flex justify-between">
+          <button onClick={()=>copy(currentCode, codeType === 'react' ? 'JSX' : 'Angular')} className="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-primary-600 transition-colors flex items-center gap-2">
+            <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+            Copiar {codeType === 'react' ? 'React' : 'Angular'}
+          </button>
+          <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">{codeType === 'react' ? 'Modern JSX' : 'Standalone Component'}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  const [selected, setSelected] = React.useState(COMPONENTS[0]);
+  const [dark, setDark] = React.useState(false);
+  const [theme, setTheme] = React.useState("blue");
+  const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
+
+  React.useEffect(() => { document.documentElement.classList.toggle("dark", dark); }, [dark]);
+  React.useEffect(() => { document.documentElement.setAttribute("data-theme", theme); }, [theme]);
+  React.useEffect(() => {
+    if (!mobileNavOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileNavOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileNavOpen]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950">
+      <header className="glass sticky top-0 z-50 w-full px-6 h-14 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(true)}
+            aria-controls="mobile-components-menu"
+            aria-expanded={mobileNavOpen ? "true" : "false"}
+            className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors lg:hidden"
+            title="Abrir componentes"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <img src="img/logo_2.png" alt="MaxProcess" className="h-6 w-auto" />
+         
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="flex gap-1">
+            {['blue', 'teal', 'rose', 'emerald', 'amber', 'violet'].map(t => (
+              <button key={t} onClick={()=>setTheme(t)} className={`w-4 h-4 rounded-full transition-all ${theme === t ? 'ring-2 ring-offset-2 ring-primary-600' : 'opacity-40'}`} style={{ backgroundColor: t === 'blue' ? '#003066' : (t === 'teal' ? '#008886' : `var(--primary-500)`) }} title={t} />
+            ))}
+          </div>
+          <button onClick={()=>setDark(!dark)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors">
+            {dark ? '☀️' : '🌙'}
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {mobileNavOpen && (
+          <motion.div
+            className="fixed inset-0 z-[60] lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <button
+              type="button"
+              aria-label="Fechar menu"
+              className="absolute inset-0 bg-slate-950/40"
+              onClick={() => setMobileNavOpen(false)}
+            />
+            <motion.div
+              id="mobile-components-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Componentes"
+              className="absolute left-0 top-0 h-full w-[min(22rem,88vw)] bg-white dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 flex flex-col"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "tween", duration: 0.2 }}
+            >
+              <div className="h-14 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-sm font-bold truncate">Componentes</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 truncate">{selected}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"
+                  aria-label="Fechar"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className="p-3 flex-1 overflow-hidden">
+                <nav className="space-y-1 overflow-y-auto pr-2 sidebar-scroll h-full">
+                  {COMPONENTS.map(c => (
+                    <button
+                      key={c}
+                      onClick={() => {
+                        setSelected(c);
+                        setMobileNavOpen(false);
+                      }}
+                      className={`w-full text-left px-3 py-2 text-sm rounded-md transition-all ${selected === c ? 'bg-slate-100 dark:bg-slate-800 font-bold text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900'}`}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </nav>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="flex-1 flex max-w-7xl mx-auto w-full px-6 py-8 gap-8 overflow-hidden">
+        <aside className="w-64 hidden lg:flex flex-col space-y-4 sticky top-24 h-[calc(100vh-8rem)]">
+          <h4 className="text-[10px] font-bold uppercase tracking-widest text-slate-400 shrink-0">Componentes</h4>
+          <nav className="space-y-1 overflow-y-auto pr-2 sidebar-scroll flex-1">
+            {COMPONENTS.map(c => (
+              <button key={c} onClick={()=>setSelected(c)} className={`w-full text-left px-3 py-2 text-sm rounded-md transition-all ${selected === c ? 'bg-slate-100 dark:bg-slate-800 font-bold' : 'text-slate-500 hover:text-slate-900'}`}>{c}</button>
+            ))}
+          </nav>
+        </aside>
+        <main className="flex-1 max-w-4xl overflow-y-auto h-[calc(100vh-8rem)] pr-4 sidebar-scroll">
+          <Preview name={selected} />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("app")).render(<App/>)
+</script>
+</body>
+</html>

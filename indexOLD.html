@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaxProcess - Paleta de Cores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #003066;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-section img {
+            max-height: 80px;
+            object-fit: contain;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .color-family {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .color-family:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .color-family-header {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .color-family-header h2 {
+            font-size: 1.3rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .color-family-header p {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .color-swatches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0;
+        }
+
+        .swatch {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .swatch:hover {
+            z-index: 10;
+            box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .swatch-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 5px;
+            color: inherit;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .swatch-hex {
+            font-size: 0.65rem;
+            font-weight: 500;
+            font-family: 'Monaco', 'Courier New', monospace;
+            text-align: center;
+            color: inherit;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .swatch-50 { background-color: #e5f1ff; color: #003066; }
+        .swatch-100 { background-color: #cce4fe; color: #003066; }
+        .swatch-200 { background-color: #99c9ff; color: #003066; }
+        .swatch-300 { background-color: #65afff; color: #003066; }
+        .swatch-400 { background-color: #3294ff; color: #003066; }
+        .swatch-500 { background-color: #003066; color: #ffffff; }
+        .swatch-600 { background-color: #002751; color: #ffffff; }
+        .swatch-700 { background-color: #001d3d; color: #ffffff; }
+        .swatch-800 { background-color: #001328; color: #ffffff; }
+        .swatch-900 { background-color: #000914; color: #ffffff; }
+        .swatch-950 { background-color: #00040a; color: #ffffff; }
+
+        .swatch-teal-50 { background-color: #e5fefe; color: #008886; }
+        .swatch-teal-100 { background-color: #ccfefd; color: #008886; }
+        .swatch-teal-200 { background-color: #99fefc; color: #008886; }
+        .swatch-teal-300 { background-color: #67fdfb; color: #008886; }
+        .swatch-teal-400 { background-color: #34fdfa; color: #008886; }
+        .swatch-teal-500 { background-color: #008886; color: #ffffff; }
+        .swatch-teal-600 { background-color: #006c6b; color: #ffffff; }
+        .swatch-teal-700 { background-color: #005150; color: #ffffff; }
+        .swatch-teal-800 { background-color: #003635; color: #ffffff; }
+        .swatch-teal-900 { background-color: #001b1a; color: #ffffff; }
+        .swatch-teal-950 { background-color: #000d0d; color: #ffffff; }
+
+        .info-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+
+        .info-section h3 {
+            color: #003066;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .info-section p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border-left: 4px solid #003066;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        .color-scale {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 2px;
+            margin-top: 15px;
+        }
+
+        .color-scale-item {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .color-swatches {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            }
+
+            .swatch-label,
+            .swatch-hex {
+                font-size: 0.6rem;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MaxProcess Color Palette</h1>
+            <p>Paleta de cores personalizada para a marca MaxProcess</p>
+        </div>
+
+        <div class="logo-section">
+            <img src="img/logo_max1.jpg" alt="MaxProcess Logo">
+        </div>
+
+        <div class="palette-grid">
+            <!-- Paleta Azul Primária -->
+            <div class="color-family">
+                <div class="color-family-header">
+                    <h2>MaxProcess Blue (Primária)</h2>
+                    <p>Cor principal da marca - Azul corporativo</p>
+                </div>
+                <div class="color-swatches">
+                    <div class="swatch swatch-50">
+                        <div class="swatch-label">50</div>
+                        <div class="swatch-hex">#e5f1ff</div>
+                    </div>
+                    <div class="swatch swatch-100">
+                        <div class="swatch-label">100</div>
+                        <div class="swatch-hex">#cce4fe</div>
+                    </div>
+                    <div class="swatch swatch-200">
+                        <div class="swatch-label">200</div>
+                        <div class="swatch-hex">#99c9ff</div>
+                    </div>
+                    <div class="swatch swatch-300">
+                        <div class="swatch-label">300</div>
+                        <div class="swatch-hex">#65afff</div>
+                    </div>
+                    <div class="swatch swatch-400">
+                        <div class="swatch-label">400</div>
+                        <div class="swatch-hex">#3294ff</div>
+                    </div>
+                    <div class="swatch swatch-500">
+                        <div class="swatch-label">500</div>
+                        <div class="swatch-hex">#003066</div>
+                    </div>
+                    <div class="swatch swatch-600">
+                        <div class="swatch-label">600</div>
+                        <div class="swatch-hex">#002751</div>
+                    </div>
+                    <div class="swatch swatch-700">
+                        <div class="swatch-label">700</div>
+                        <div class="swatch-hex">#001d3d</div>
+                    </div>
+                    <div class="swatch swatch-800">
+                        <div class="swatch-label">800</div>
+                        <div class="swatch-hex">#001328</div>
+                    </div>
+                    <div class="swatch swatch-900">
+                        <div class="swatch-label">900</div>
+                        <div class="swatch-hex">#000914</div>
+                    </div>
+                    <div class="swatch swatch-950">
+                        <div class="swatch-label">950</div>
+                        <div class="swatch-hex">#00040a</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paleta Teal Secundária -->
+            <div class="color-family">
+                <div class="color-family-header">
+                    <h2>MaxProcess Teal (Secundária)</h2>
+                    <p>Cor de destaque - Teal/Ciano corporativo</p>
+                </div>
+                <div class="color-swatches">
+                    <div class="swatch swatch-teal-50">
+                        <div class="swatch-label">50</div>
+                        <div class="swatch-hex">#e5fefe</div>
+                    </div>
+                    <div class="swatch swatch-teal-100">
+                        <div class="swatch-label">100</div>
+                        <div class="swatch-hex">#ccfefd</div>
+                    </div>
+                    <div class="swatch swatch-teal-200">
+                        <div class="swatch-label">200</div>
+                        <div class="swatch-hex">#99fefc</div>
+                    </div>
+                    <div class="swatch swatch-teal-300">
+                        <div class="swatch-label">300</div>
+                        <div class="swatch-hex">#67fdfb</div>
+                    </div>
+                    <div class="swatch swatch-teal-400">
+                        <div class="swatch-label">400</div>
+                        <div class="swatch-hex">#34fdfa</div>
+                    </div>
+                    <div class="swatch swatch-teal-500">
+                        <div class="swatch-label">500</div>
+                        <div class="swatch-hex">#008886</div>
+                    </div>
+                    <div class="swatch swatch-teal-600">
+                        <div class="swatch-label">600</div>
+                        <div class="swatch-hex">#006c6b</div>
+                    </div>
+                    <div class="swatch swatch-teal-700">
+                        <div class="swatch-label">700</div>
+                        <div class="swatch-hex">#005150</div>
+                    </div>
+                    <div class="swatch swatch-teal-800">
+                        <div class="swatch-label">800</div>
+                        <div class="swatch-hex">#003635</div>
+                    </div>
+                    <div class="swatch swatch-teal-900">
+                        <div class="swatch-label">900</div>
+                        <div class="swatch-hex">#001b1a</div>
+                    </div>
+                    <div class="swatch swatch-teal-950">
+                        <div class="swatch-label">950</div>
+                        <div class="swatch-hex">#000d0d</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>📋 Como Usar no Tailwind CSS</h3>
+            <p>A paleta foi configurada no arquivo <code>tailwind.config.js</code> com as seguintes classes:</p>
+            <div class="code-block">
+<pre>// Azul Primária
+bg-maxprocess_blue-50 até bg-maxprocess_blue-950
+text-maxprocess_blue-50 até text-maxprocess_blue-950
+border-maxprocess_blue-50 até border-maxprocess_blue-950
+
+// Teal Secundária
+bg-maxprocess_teal-50 até bg-maxprocess_teal-950
+text-maxprocess_teal-50 até text-maxprocess_teal-950
+border-maxprocess_teal-50 até border-maxprocess_teal-950</pre>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>🎨 Guia de Uso das Cores</h3>
+            <p><strong>MaxProcess Blue (Primária):</strong> Use para elementos principais, headers, botões primários e identidade visual forte. Os tons 500-700 são ideais para textos e elementos interativos.</p>
+            <p><strong>MaxProcess Teal (Secundária):</strong> Use como cor de destaque, links, ícones e elementos que precisam de contraste com o azul. Perfeita para CTAs (Call-to-Action) e elementos de ênfase.</p>
+            <p><strong>Tons 50-100:</strong> Backgrounds claros, estados hover suave, backgrounds de cards.</p>
+            <p><strong>Tons 500:</strong> Cor base, elementos principais, textos em backgrounds claros.</p>
+            <p><strong>Tons 900-950:</strong> Textos escuros, backgrounds escuros, elementos de alto contraste.</p>
+        </div>
+
+        <div class="info-section">
+            <h3>💾 Configuração do tailwind.config.js</h3>
+            <div class="code-block">
+<pre>theme: {
+  extend: {
+    colors: {
+      maxprocess_blue: {
+        50: '#e5f1ff',
+        100: '#cce4fe',
+        200: '#99c9ff',
+        300: '#65afff',
+        400: '#3294ff',
+        500: '#003066',
+        600: '#002751',
+        700: '#001d3d',
+        800: '#001328',
+        900: '#000914',
+        950: '#00040a',
+      },
+      maxprocess_teal: {
+        50: '#e5fefe',
+        100: '#ccfefd',
+        200: '#99fefc',
+        300: '#67fdfb',
+        400: '#34fdfa',
+        500: '#008886',
+        600: '#006c6b',
+        700: '#005150',
+        800: '#003635',
+        900: '#001b1a',
+        950: '#000d0d',
+      },
+    },
+  },
+}</pre>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>🔤 Tipografia - Font Family</h3>
+            <p><strong>Font Family:</strong> <code>font-family: 'Open Sans', sans-serif;</code></p>
+            <p>A fonte padrão utilizada em toda a marca MaxProcess é a <strong>Open Sans</strong>, uma tipografia moderna, clara e altamente legível. A Open Sans é uma fonte sans-serif de código aberto desenvolvida pelo Google, ideal para interfaces digitais e web.</p>
+            <p><strong>Pesos disponíveis:</strong> 300 (Light), 400 (Regular), 500 (Medium), 600 (Semibold), 700 (Bold)</p>
+            <p>A fonte é carregada automaticamente via Google Fonts e deve ser utilizada em todos os elementos de texto do site para manter a consistência visual da marca.</p>
+            <div class="code-block">
+<pre>/* Importação via Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+/* Aplicação da fonte */
+body {
+  font-family: 'Open Sans', sans-serif;
+}</pre>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Paleta de cores personalizada para MaxProcess • Gerada em 2026</p>
+        </div>
+    </div>
+</body>
+</html>
